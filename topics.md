@@ -4,7 +4,7 @@
 - [x] What if you woke up tonight… and could fly? (2026-11-29, https://www.youtube.com/watch?v=G-j97bCWhTI)
 - [x] What if gravity turned off for 60 seconds? (2026-11-29, video ready in videos/what_if_gravity_turned_off.mp4 — NOT published yet)
 - [x] [SPACE] What if you woke up on Mars? (2026-11-29, video ready in videos/what_if_you_woke_up_on_mars.mp4 — NOT published yet)
-- [ ] [SIZE] What if you shrank to the size of an ant?
+- [x] [SIZE] What if you shrank to the size of an ant? (2026-11-29, video ready in videos/what_if_you_shrank_to_ant_size.mp4 — NOT published yet)
 - [x] [TIME] What if you could stop time? (2026-11-29, video ready in videos/what_if_you_could_stop_time.mp4 — NOT published yet)
 - [ ] [OCEAN] What if you could breathe underwater?
 - [ ] [HOME] What if you found a door in your room that wasn't there yesterday?
