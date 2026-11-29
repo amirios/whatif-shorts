@@ -1,7 +1,7 @@
 # Topics (first person, relatable sci-fi). Tick when published.
 
 - [x] What if you woke up tonight… and could fly? (2026-11-29, https://www.youtube.com/watch?v=G-j97bCWhTI)
-- [ ] What if gravity turned off for 60 seconds?
+- [x] What if gravity turned off for 60 seconds? (2026-11-29)
 - [ ] What if you could stop time?
 - [ ] What if you shrank to the size of an ant?
 - [ ] What if you woke up 100 years in the future?
