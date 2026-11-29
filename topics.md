@@ -1,22 +1,29 @@
-# Topics (first person, relatable sci-fi). Tick when published.
+# Topics (first person, relatable sci-fi). Ordered to rotate themes — take the first unchecked line.
+# Mark "[x] … NOT published yet" when rendered, add the YouTube link once published.
 
 - [x] What if you woke up tonight… and could fly? (2026-11-29, https://www.youtube.com/watch?v=G-j97bCWhTI)
-- [x] What if gravity turned off for 60 seconds? (2026-11-29, video ready in videos/what_if_gravity_turned_off.mp4 — NOT published: YouTube upload rate-limited)
-- [ ] What if you could stop time?
-- [ ] What if you shrank to the size of an ant?
-- [ ] What if you woke up 100 years in the future?
-- [ ] What if you found a door in your room that wasn't there yesterday?
-- [ ] What if you could breathe underwater?
-- [ ] What if you woke up on Mars?
-- [ ] What if the moon came ten times closer?
-- [ ] What if you were the last person on Earth?
-- [ ] What if you could walk through walls?
-- [ ] What if your reflection blinked first?
-- [ ] What if it never stopped snowing in your city?
-- [ ] What if your phone could show you tomorrow?
-- [ ] What if you could see sound?
-- [ ] What if you could talk to your cat for one night?
-- [ ] What if you fell asleep and woke up in a video game?
-- [ ] What if the sun went out for one hour?
-- [ ] What if you could live inside a snow globe?
-- [ ] What if you woke up as a giant?
+- [x] What if gravity turned off for 60 seconds? (2026-11-29, video ready in videos/what_if_gravity_turned_off.mp4 — NOT published yet)
+- [ ] [SPACE] What if you woke up on Mars?
+- [ ] [SIZE] What if you shrank to the size of an ant?
+- [ ] [TIME] What if you could stop time?
+- [ ] [OCEAN] What if you could breathe underwater?
+- [ ] [HOME] What if you found a door in your room that wasn't there yesterday?
+- [ ] [NATURE] What if it never stopped snowing in your city?
+- [ ] [CITY/FUTURE] What if you woke up 100 years in the future?
+- [ ] [ANIMALS] What if you could talk to your cat for one night?
+- [ ] [SPACE] What if the moon came ten times closer?
+- [ ] [SIZE] What if you woke up as a giant?
+- [ ] [HOME] What if your reflection blinked first?
+- [ ] [NATURE] What if trees grew a meter every hour?
+- [ ] [TIME] What if every day was your birthday, on repeat?
+- [ ] [OCEAN] What if your city sank under the sea overnight?
+- [ ] [CITY/FUTURE] What if you fell asleep and woke up in a video game?
+- [ ] [ANIMALS] What if animals ran the city for one day?
+- [ ] [SPACE] What if you could walk on the rings of Saturn?
+- [ ] [HOME] What if you could live inside a snow globe?
+- [ ] [NATURE] What if the sun went out for one hour?
+- [ ] [SIZE] What if you could walk through walls?
+- [ ] [TIME] What if your phone could show you tomorrow?
+- [ ] [CITY/FUTURE] What if you were the last person on Earth?
+- [ ] [OCEAN] What if you found a lost city under the ocean?
+- [ ] [ANIMALS] What if your dog could drive you to school?

@@ -12,6 +12,17 @@ One run = one new Short, published publicly. 4 runs per day.
 - Sound: calm lo-fi music (keys + soft kick, ducked under voice), soft SFX that match the action. **Keep the cat meow** (`meow()` in `audio.py`) — a cat appears in the story when it fits.
 - Voice: Kokoro `am_michael` speed 0.92 (narrator).
 
+## Detail rules (Amir, 2026-11-29) — "lots of things to look at"
+Not realism — visual richness. Every shot must be full of objects and small motion:
+- Use `template/props.js` (copy next to scene.html, `import * as P from './props.js'`): bookshelf, desk+laptop, lamp, plant, mug, rug, frames, fairy lights, clock, sofa, bed, cat, tree, car, street lamp, bench, bird, house, planet, asteroid, hologram, dust, scatter(). See `template/props_demo.html` / `props_demo.jpg` for a dressed room.
+- Each location: at least 15–25 distinct props, in foreground + midground + background layers. Rooms get shelves, plants, frames, fairy lights, a clock, scattered small objects. Outdoors gets trees, cars, lamps, benches, birds, houses, lit windows.
+- Something always moves: dust/particles, blinking lights, birds, cars, steam, clouds, a cat's tail/head.
+- Small storytelling details the viewer can spot (clock showing the story's time, sticky notes, photos, a mug, a cat reacting).
+- 3–5 different locations or big visual changes per video. Bright, colourful palettes are welcome (not only dark night scenes).
+
+## Theme rotation (avoid looking mass-produced)
+Never two videos in a row from the same theme group, and vary palette, time of day, counter type and opening location. Groups: HOME (everyday life twisted), SPACE, NATURE/WEATHER, OCEAN, CITY/FUTURE, TIME, SIZE/BODY, ANIMALS. `topics.md` is already ordered to rotate — take the first unchecked line. When the list runs low, add new topics yourself following the rotation.
+
 ## Setup in a fresh session
 ```bash
 git clone --depth 1 https://github.com/amirios/whatif-shorts /home/claude/whatif-shorts
