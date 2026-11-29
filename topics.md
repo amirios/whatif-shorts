@@ -1,0 +1,22 @@
+# Topics (first person, relatable sci-fi). Tick when published.
+
+- [x] What if you woke up tonight… and could fly? (2026-11-29, https://www.youtube.com/watch?v=G-j97bCWhTI)
+- [ ] What if gravity turned off for 60 seconds?
+- [ ] What if you could stop time?
+- [ ] What if you shrank to the size of an ant?
+- [ ] What if you woke up 100 years in the future?
+- [ ] What if you found a door in your room that wasn't there yesterday?
+- [ ] What if you could breathe underwater?
+- [ ] What if you woke up on Mars?
+- [ ] What if the moon came ten times closer?
+- [ ] What if you were the last person on Earth?
+- [ ] What if you could walk through walls?
+- [ ] What if your reflection blinked first?
+- [ ] What if it never stopped snowing in your city?
+- [ ] What if your phone could show you tomorrow?
+- [ ] What if you could see sound?
+- [ ] What if you could talk to your cat for one night?
+- [ ] What if you fell asleep and woke up in a video game?
+- [ ] What if the sun went out for one hour?
+- [ ] What if you could live inside a snow globe?
+- [ ] What if you woke up as a giant?
