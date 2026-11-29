@@ -5,7 +5,7 @@
 - [x] What if gravity turned off for 60 seconds? (2026-11-29, video ready in videos/what_if_gravity_turned_off.mp4 — NOT published yet)
 - [ ] [SPACE] What if you woke up on Mars?
 - [ ] [SIZE] What if you shrank to the size of an ant?
-- [ ] [TIME] What if you could stop time?
+- [x] [TIME] What if you could stop time? (2026-11-29, video ready in videos/what_if_you_could_stop_time.mp4 — NOT published yet)
 - [ ] [OCEAN] What if you could breathe underwater?
 - [ ] [HOME] What if you found a door in your room that wasn't there yesterday?
 - [ ] [NATURE] What if it never stopped snowing in your city?
