@@ -6,7 +6,7 @@
 - [x] [SPACE] What if you woke up on Mars? (2026-11-29, video ready in videos/what_if_you_woke_up_on_mars.mp4 — NOT published yet)
 - [x] [SIZE] What if you shrank to the size of an ant? (2026-11-29, video ready in videos/what_if_you_shrank_to_ant_size.mp4 — NOT published yet)
 - [x] [TIME] What if you could stop time? (2026-11-29, video ready in videos/what_if_you_could_stop_time.mp4 — NOT published yet)
-- [ ] [OCEAN] What if you could breathe underwater?
+- [x] [OCEAN] What if you could breathe underwater? (2026-11-30, video ready in videos/what_if_you_could_breathe_underwater.mp4 — NOT published yet)
 - [ ] [HOME] What if you found a door in your room that wasn't there yesterday?
 - [ ] [NATURE] What if it never stopped snowing in your city?
 - [ ] [CITY/FUTURE] What if you woke up 100 years in the future?
