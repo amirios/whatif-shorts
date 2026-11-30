@@ -8,7 +8,7 @@
 - [x] [TIME] What if you could stop time? (2026-11-29, video ready in videos/what_if_you_could_stop_time.mp4 — NOT published yet)
 - [x] [OCEAN] What if you could breathe underwater? (2026-11-30, video ready in videos/what_if_you_could_breathe_underwater.mp4 — NOT published yet)
 - [x] [HOME] What if you found a door in your room that wasn't there yesterday? (2026-11-30, video ready in videos/what_if_door_in_your_room.mp4 — NOT published yet)
-- [ ] [NATURE] What if it never stopped snowing in your city?
+- [x] [NATURE] What if it never stopped snowing in your city? (2026-11-30, video ready in videos/what_if_it_never_stopped_snowing.mp4 — NOT published yet)
 - [ ] [CITY/FUTURE] What if you woke up 100 years in the future?
 - [ ] [ANIMALS] What if you could talk to your cat for one night?
 - [ ] [SPACE] What if the moon came ten times closer?
