@@ -42,6 +42,9 @@ Chrome is at `/usr/bin/google-chrome` (capture.py uses SwiftShader WebGL; ~0.6 s
 5. Render all frames (2 workers), write a matching counter in `alt.py` (or rename), adapt `audio.py` SFX timings and `compose.py` label, then `compose.py out.mp4`.
 6. Check 4 frames of the final mp4 and the audio levels.
 7. Copy to `videos/<slug>.mp4`, tick the topic in `topics.md`, commit, `git push`.
-8. Publish: Windsor `execute_action` youtube `upload_video`, account `131810`, `video_url` = `https://raw.githubusercontent.com/amirios/whatif-shorts/main/videos/<slug>.mp4`, title `What if …? <emoji> #shorts` (≤100 chars), description (hook line + CTA + hashtags), tags, `category_id` "24", `made_for_kids` false, `privacy_status` "public".
+8. Publish. **GitHub Action first**: `.github/workflows/publish.yml` uploads the oldest "NOT published yet" video every 4 h with Amir's own YouTube API key (secrets YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN) and updates topics.md itself.
+   - If `.github/youtube_api_active` exists: do NOT publish from the routine (the Action does it) — just push the video.
+   - Otherwise (Action not set up yet, or `.github/youtube_api_locked` exists = uploads forced private until Google's API audit): publish with Windsor as below.
+   Windsor fallback: Windsor `execute_action` youtube `upload_video`, account `131810`, `video_url` = `https://raw.githubusercontent.com/amirios/whatif-shorts/main/videos/<slug>.mp4`, title `What if …? <emoji> #shorts` (≤100 chars), description (hook line + CTA + hashtags), tags, `category_id` "24", `made_for_kids` false, `privacy_status` "public".
    - If YouTube says "rate-limited": wait 2 minutes, retry once; if it fails again, stop and report — never loop (risk of duplicates).
 9. Report in one short message: title + YouTube link.

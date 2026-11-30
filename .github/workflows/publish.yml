@@ -1,0 +1,38 @@
+name: Publish next Short to YouTube
+
+on:
+  schedule:
+    - cron: "37 */4 * * *"   # 6 runs/day = max 6 uploads (YouTube API quota: 10,000 units, 1 upload = 1,600)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q google-api-python-client google-auth
+      - id: up
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python .github/scripts/youtube_upload.py
+      - if: steps.up.outputs.msg != ''
+        env:
+          MSG: ${{ steps.up.outputs.msg }}
+        run: |
+          git config user.name "whatif-publisher"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A topics.md .github/youtube_api_active .github/youtube_api_locked 2>/dev/null || git add -A
+          git commit -m "$MSG"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
