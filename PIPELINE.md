@@ -14,7 +14,8 @@ If `.github/pause_until` exists and contains a date (YYYY-MM-DD) that is today o
 - Relatable sci-fi "What if…" premise (see `topics.md`). Each step escalates; twist or emotional beat at the end; CTA question for comments.
 - Overlay (see `compose.py`): serif title big for the hook, then small at the top; ONE ticking number with a spaced label (ALTITUDE, DAY, DEPTH, SECONDS LEFT, YEAR…); short italic serif captions sentence by sentence.
 - Sound: calm lo-fi music (keys + soft kick, ducked under voice), soft SFX that match the action. **Keep the cat meow** (`meow()` in `audio.py`) — a cat appears in the story when it fits.
-- Voice: Kokoro `am_michael` speed 0.92 (narrator).
+- Voice (Amir's choice, 2026-12-01 — always use it): **voice E** = Kokoro `am_echo` speed 1.1 + FX (pitch x1.08, compressor, treble), synthesised clause by clause with real pauses at commas (0.22 s), full stops (0.42 s) and "..." (0.6 s). Use `template/tts_voiceE.py` as tts.py. Write scripts with plenty of commas and full stops so the intonation breathes.
+- Music: Amir adds trending sounds himself inside TikTok / YouTube Shorts (licensed there). Never download or embed copyrighted songs. Deliver TWO files per video: `<slug>.mp4` (calm original music bed + voice + SFX) and `<slug>_SANS_MUSIQUE.mp4` (voice + SFX only; see `template/audio_nomusic_example.py`). Publish the full version; commit both.
 
 ## Detail rules (Amir, 2026-11-29) — "lots of things to look at"
 Not realism — visual richness. Every shot must be full of objects and small motion:
