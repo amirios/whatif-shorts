@@ -12,7 +12,7 @@
 - [x] [CITY/FUTURE] What if you woke up 100 years in the future? (2026-11-30, https://www.youtube.com/watch?v=X32YtOWYsQU)
 - [x] [ANIMALS] What if you could talk to your cat for one night? (2026-12-01, https://www.youtube.com/watch?v=b1FHsKbXomg)
 - [x] [SPACE] What if the moon came ten times closer? (2026-12-01, https://www.youtube.com/watch?v=l8yTMlNE5fI)
-- [ ] [SIZE] What if you woke up as a giant?
+- [x] [SIZE] What if you woke up as a giant? (2026-12-01, ready, posted manually by Amir)
 - [ ] [HOME] What if your reflection blinked first?
 - [ ] [NATURE] What if trees grew a meter every hour?
 - [ ] [TIME] What if every day was your birthday, on repeat?
