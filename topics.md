@@ -6,11 +6,11 @@
 - [x] [SPACE] What if you woke up on Mars? (2026-11-29, https://www.youtube.com/watch?v=Zb2YzcMR9EM)
 - [x] [SIZE] What if you shrank to the size of an ant? (2026-11-29, https://www.youtube.com/watch?v=5axv6SWM-Gk)
 - [x] [TIME] What if you could stop time? (2026-11-29, https://www.youtube.com/watch?v=sR6D5KuhnhA)
-- [x] [OCEAN] What if you could breathe underwater? (2026-11-30, video ready in videos/what_if_you_could_breathe_underwater.mp4 — NOT published yet)
-- [x] [HOME] What if you found a door in your room that wasn't there yesterday? (2026-11-30, video ready in videos/what_if_door_in_your_room.mp4 — NOT published yet)
-- [x] [NATURE] What if it never stopped snowing in your city? (2026-11-30, video ready in videos/what_if_it_never_stopped_snowing.mp4 — NOT published yet)
-- [x] [CITY/FUTURE] What if you woke up 100 years in the future? (2026-11-30, video ready in videos/what_if_you_woke_up_100_years_later.mp4 — NOT published yet)
-- [x] [ANIMALS] What if you could talk to your cat for one night? (2026-12-01, video ready in videos/what_if_you_could_talk_to_your_cat.mp4 — NOT published yet)
+- [x] [OCEAN] What if you could breathe underwater? (2026-11-30, https://www.youtube.com/watch?v=11_gaAFnSMI)
+- [x] [HOME] What if you found a door in your room that wasn't there yesterday? (2026-11-30, https://www.youtube.com/watch?v=_B8jGos8bEQ)
+- [x] [NATURE] What if it never stopped snowing in your city? (2026-11-30, https://www.youtube.com/watch?v=AZFqvykBarM)
+- [x] [CITY/FUTURE] What if you woke up 100 years in the future? (2026-11-30, https://www.youtube.com/watch?v=X32YtOWYsQU)
+- [x] [ANIMALS] What if you could talk to your cat for one night? (2026-12-01, https://www.youtube.com/watch?v=b1FHsKbXomg)
 - [ ] [SPACE] What if the moon came ten times closer?
 - [ ] [SIZE] What if you woke up as a giant?
 - [ ] [HOME] What if your reflection blinked first?
