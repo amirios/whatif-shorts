@@ -2,10 +2,10 @@
 # Mark "[x] … NOT published yet" when rendered, add the YouTube link once published.
 
 - [x] What if you woke up tonight… and could fly? (2026-11-29, https://www.youtube.com/watch?v=G-j97bCWhTI)
-- [x] What if gravity turned off for 60 seconds? (2026-11-29, video ready in videos/what_if_gravity_turned_off.mp4 — NOT published yet)
-- [x] [SPACE] What if you woke up on Mars? (2026-11-29, video ready in videos/what_if_you_woke_up_on_mars.mp4 — NOT published yet)
-- [x] [SIZE] What if you shrank to the size of an ant? (2026-11-29, video ready in videos/what_if_you_shrank_to_ant_size.mp4 — NOT published yet)
-- [x] [TIME] What if you could stop time? (2026-11-29, video ready in videos/what_if_you_could_stop_time.mp4 — NOT published yet)
+- [x] What if gravity turned off for 60 seconds? (2026-11-29, https://www.youtube.com/watch?v=lbB1KTavJYw)
+- [x] [SPACE] What if you woke up on Mars? (2026-11-29, https://www.youtube.com/watch?v=Zb2YzcMR9EM)
+- [x] [SIZE] What if you shrank to the size of an ant? (2026-11-29, https://www.youtube.com/watch?v=5axv6SWM-Gk)
+- [x] [TIME] What if you could stop time? (2026-11-29, https://www.youtube.com/watch?v=sR6D5KuhnhA)
 - [x] [OCEAN] What if you could breathe underwater? (2026-11-30, video ready in videos/what_if_you_could_breathe_underwater.mp4 — NOT published yet)
 - [x] [HOME] What if you found a door in your room that wasn't there yesterday? (2026-11-30, video ready in videos/what_if_door_in_your_room.mp4 — NOT published yet)
 - [x] [NATURE] What if it never stopped snowing in your city? (2026-11-30, video ready in videos/what_if_it_never_stopped_snowing.mp4 — NOT published yet)
