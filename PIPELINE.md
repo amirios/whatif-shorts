@@ -4,6 +4,9 @@ Channel: YouTube @whatifthathappeneddd (Windsor connector `youtube`, account `13
 One run = one new Short. 3 runs per day (11:13, 16:13, 21:13 Casablanca).
 **Publishing pace (Amir, 2026-12-01): max 2-3 videos per day, ONE upload per run, never several at once** (8 Shorts made public within 2 minutes got 0 views).
 
+## Pause (check FIRST, before any setup)
+If `.github/pause_until` exists and contains a date (YYYY-MM-DD) that is today or later in Africa/Casablanca time: do NOT produce or publish anything this run. Just report in French "Pause jusqu'au <date> inclus, rien publié" and stop. Once the date is past, ignore the file.
+
 ## Style rules (from Amir — do not drift)
 - **Rendered 3D**, three.js, like `template/fly3d` (sky shader, fog, lights, instanced city, shader clouds, low-poly cat).
 - **First person**: the camera IS the viewer ("you"). No third-person shots of "you".
