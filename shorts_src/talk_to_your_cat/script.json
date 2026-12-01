@@ -1,0 +1,9 @@
+[
+  {"id": "s0", "parts": [["n", "What if you could talk to your cat for one night?"]]},
+  {"id": "s1", "parts": [["n", "Midnight. Your cat jumps on the desk, looks you right in the eyes, and says..."], ["c", "Finally. We need to talk."]]},
+  {"id": "s2", "parts": [["n", "She walks you to the kitchen."], ["c", "First. A half empty bowl is an empty bowl."]]},
+  {"id": "s3", "parts": [["n", "Then she takes you out the window, over the rooftops, to a secret meeting of every cat in the city."], ["c", "They voted. You can stay."]]},
+  {"id": "s4", "parts": [["n", "At dawn, she shows you her favorite place. A garden full of birds she will never catch."], ["c", "I'm just watching. Mostly."]]},
+  {"id": "s5", "parts": [["n", "The sun comes up. She curls up on your lap."], ["c", "I chose you, you know."], ["n", "Then the clock hits six... and all she says is...", 1.3]]},
+  {"id": "s6", "parts": [["n", "What would you ask your cat? Tell me in the comments."]]}
+]

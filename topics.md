@@ -10,7 +10,7 @@
 - [x] [HOME] What if you found a door in your room that wasn't there yesterday? (2026-11-30, video ready in videos/what_if_door_in_your_room.mp4 — NOT published yet)
 - [x] [NATURE] What if it never stopped snowing in your city? (2026-11-30, video ready in videos/what_if_it_never_stopped_snowing.mp4 — NOT published yet)
 - [x] [CITY/FUTURE] What if you woke up 100 years in the future? (2026-11-30, video ready in videos/what_if_you_woke_up_100_years_later.mp4 — NOT published yet)
-- [ ] [ANIMALS] What if you could talk to your cat for one night?
+- [x] [ANIMALS] What if you could talk to your cat for one night? (2026-12-01, video ready in videos/what_if_you_could_talk_to_your_cat.mp4 — NOT published yet)
 - [ ] [SPACE] What if the moon came ten times closer?
 - [ ] [SIZE] What if you woke up as a giant?
 - [ ] [HOME] What if your reflection blinked first?
