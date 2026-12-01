@@ -13,7 +13,7 @@
 - [x] [ANIMALS] What if you could talk to your cat for one night? (2026-12-01, https://www.youtube.com/watch?v=b1FHsKbXomg)
 - [x] [SPACE] What if the moon came ten times closer? (2026-12-01, https://www.youtube.com/watch?v=l8yTMlNE5fI)
 - [x] [SIZE] What if you woke up as a giant? (2026-12-01, ready, posted manually by Amir)
-- [ ] [HOME] What if your reflection blinked first?
+- [x] [HOME] What if your reflection blinked first? (2026-12-01, ready, posted manually by Amir)
 - [ ] [NATURE] What if trees grew a meter every hour?
 - [ ] [TIME] What if every day was your birthday, on repeat?
 - [ ] [OCEAN] What if your city sank under the sea overnight?
