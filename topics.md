@@ -14,7 +14,7 @@
 - [x] [SPACE] What if the moon came ten times closer? (2026-12-01, https://www.youtube.com/watch?v=l8yTMlNE5fI)
 - [x] [SIZE] What if you woke up as a giant? (2026-12-01, ready, posted manually by Amir)
 - [x] [HOME] What if your reflection blinked first? (2026-12-01, ready, posted manually by Amir)
-- [ ] [NATURE] What if trees grew a meter every hour?
+- [x] [NATURE] What if trees grew a meter every hour? (2026-12-02, ready, posted manually by Amir)
 - [ ] [TIME] What if every day was your birthday, on repeat?
 - [ ] [OCEAN] What if your city sank under the sea overnight?
 - [ ] [CITY/FUTURE] What if you fell asleep and woke up in a video game?
