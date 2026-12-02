@@ -16,7 +16,7 @@
 - [x] [HOME] What if your reflection blinked first? (2026-12-01, ready, posted manually by Amir)
 - [x] [NATURE] What if trees grew a meter every hour? (2026-12-02, ready, posted manually by Amir)
 - [x] [TIME] What if every day was your birthday, on repeat? (2026-12-02, ready, posted manually by Amir)
-- [ ] [OCEAN] What if your city sank under the sea overnight?
+- [x] [OCEAN] What if your city sank under the sea overnight? (2026-12-02, ready, posted manually by Amir)
 - [ ] [CITY/FUTURE] What if you fell asleep and woke up in a video game?
 - [ ] [ANIMALS] What if animals ran the city for one day?
 - [ ] [SPACE] What if you could walk on the rings of Saturn?
