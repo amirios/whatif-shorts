@@ -18,7 +18,7 @@
 - [x] [TIME] What if every day was your birthday, on repeat? (2026-12-02, ready, posted manually by Amir)
 - [x] [OCEAN] What if your city sank under the sea overnight? (2026-12-02, ready, posted manually by Amir)
 - [x] [CITY/FUTURE] What if you fell asleep and woke up in a video game? (2026-12-03, ready, posted manually by Amir)
-- [ ] [ANIMALS] What if animals ran the city for one day?
+- [x] [ANIMALS] What if animals ran the city for one day? (2026-12-03, ready, posted manually by Amir)
 - [ ] [SPACE] What if you could walk on the rings of Saturn?
 - [ ] [HOME] What if you could live inside a snow globe?
 - [ ] [NATURE] What if the sun went out for one hour?
