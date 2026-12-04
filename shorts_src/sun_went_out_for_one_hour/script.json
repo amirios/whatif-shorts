@@ -1,0 +1,10 @@
+[
+ {"id": "s0", "title": "What if the sun went out for one hour?", "parts": [["n", "What if the sun went out, for one hour?"]]},
+ {"id": "s1", "parts": [["n", "Noon, in the park. Then... click."]]},
+ {"id": "s2", "parts": [["n", "Darkness. Streetlights flicker on. Cars stop."]]},
+ {"id": "s3", "parts": [["n", "You look up. Stars, at lunchtime."]]},
+ {"id": "s4", "parts": [["n", "Minute twenty. The fountain, freezes."]]},
+ {"id": "s5", "parts": [["n", "You run home. Candles, and your cat."]]},
+ {"id": "s6", "parts": [["n", "Minute sixty. The sun, comes back."]]},
+ {"id": "s7", "parts": [["n", "Your phone buzzes. Sun, version two, installed. Where were you?"]]}
+]
