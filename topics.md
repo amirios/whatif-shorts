@@ -20,7 +20,7 @@
 - [x] [CITY/FUTURE] What if you fell asleep and woke up in a video game? (2026-12-03, ready, posted manually by Amir)
 - [x] [ANIMALS] What if animals ran the city for one day? (2026-12-03, ready, posted manually by Amir)
 - [x] [SPACE] What if you could walk on the rings of Saturn? (2026-12-03, ready, posted manually by Amir)
-- [ ] [HOME] What if you could live inside a snow globe?
+- [x] [HOME] What if you could live inside a snow globe? (2026-12-04, ready, posted manually by Amir)
 - [ ] [NATURE] What if the sun went out for one hour?
 - [ ] [SIZE] What if you could walk through walls?
 - [ ] [TIME] What if your phone could show you tomorrow?
