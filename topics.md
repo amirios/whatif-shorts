@@ -23,7 +23,7 @@
 - [x] [HOME] What if you could live inside a snow globe? (2026-12-04, ready, posted manually by Amir)
 - [x] [NATURE] What if the sun went out for one hour? (2026-12-04, ready, posted manually by Amir)
 - [x] [SIZE] What if you could walk through walls? (2026-12-04, ready, posted manually by Amir)
-- [ ] [TIME] What if your phone could show you tomorrow?
+- [x] [TIME] What if your phone could show you tomorrow? (2026-12-04, ready, posted manually by Amir)
 - [ ] [CITY/FUTURE] What if you were the last person on Earth?
 - [ ] [OCEAN] What if you found a lost city under the ocean?
 - [ ] [ANIMALS] What if your dog could drive you to school?
