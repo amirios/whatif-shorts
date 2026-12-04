@@ -22,7 +22,7 @@
 - [x] [SPACE] What if you could walk on the rings of Saturn? (2026-12-03, ready, posted manually by Amir)
 - [x] [HOME] What if you could live inside a snow globe? (2026-12-04, ready, posted manually by Amir)
 - [x] [NATURE] What if the sun went out for one hour? (2026-12-04, ready, posted manually by Amir)
-- [ ] [SIZE] What if you could walk through walls?
+- [x] [SIZE] What if you could walk through walls? (2026-12-04, ready, posted manually by Amir)
 - [ ] [TIME] What if your phone could show you tomorrow?
 - [ ] [CITY/FUTURE] What if you were the last person on Earth?
 - [ ] [OCEAN] What if you found a lost city under the ocean?
