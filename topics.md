@@ -26,4 +26,12 @@
 - [x] [TIME] What if your phone could show you tomorrow? (2026-12-04, ready, posted manually by Amir)
 - [x] [CITY/FUTURE] What if you were the last person on Earth? (2026-12-05, ready, posted manually by Amir)
 - [x] [OCEAN] What if you found a lost city under the ocean? (2026-12-05, ready, posted manually by Amir)
-- [ ] [ANIMALS] What if your dog could drive you to school?
+- [x] [ANIMALS] What if your dog could drive you to school? (2026-12-05, ready, posted manually by Amir)
+- [ ] [SPACE] What if you found a tiny planet in your backyard?
+- [ ] [HOME] What if your house could walk?
+- [ ] [NATURE] What if it rained candy for one day?
+- [ ] [SIZE] What if everything in your room was giant?
+- [ ] [TIME] What if you woke up as your 80-year-old self?
+- [ ] [CITY/FUTURE] What if your school had a robot teacher?
+- [ ] [OCEAN] What if a whale lived in your swimming pool?
+- [ ] [ANIMALS] What if your goldfish could grant wishes?
