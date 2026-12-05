@@ -24,6 +24,6 @@
 - [x] [NATURE] What if the sun went out for one hour? (2026-12-04, ready, posted manually by Amir)
 - [x] [SIZE] What if you could walk through walls? (2026-12-04, ready, posted manually by Amir)
 - [x] [TIME] What if your phone could show you tomorrow? (2026-12-04, ready, posted manually by Amir)
-- [ ] [CITY/FUTURE] What if you were the last person on Earth?
+- [x] [CITY/FUTURE] What if you were the last person on Earth? (2026-12-05, ready, posted manually by Amir)
 - [ ] [OCEAN] What if you found a lost city under the ocean?
 - [ ] [ANIMALS] What if your dog could drive you to school?
