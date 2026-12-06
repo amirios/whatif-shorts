@@ -27,7 +27,7 @@
 - [x] [CITY/FUTURE] What if you were the last person on Earth? (2026-12-05, ready, posted manually by Amir)
 - [x] [OCEAN] What if you found a lost city under the ocean? (2026-12-05, ready, posted manually by Amir)
 - [x] [ANIMALS] What if your dog could drive you to school? (2026-12-05, ready, posted manually by Amir)
-- [ ] [SPACE] What if you found a tiny planet in your backyard?
+- [x] [SPACE] What if you found a tiny planet in your backyard? (2026-12-06, ready, posted manually by Amir)
 - [ ] [HOME] What if your house could walk?
 - [ ] [NATURE] What if it rained candy for one day?
 - [ ] [SIZE] What if everything in your room was giant?
