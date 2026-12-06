@@ -28,7 +28,7 @@
 - [x] [OCEAN] What if you found a lost city under the ocean? (2026-12-05, ready, posted manually by Amir)
 - [x] [ANIMALS] What if your dog could drive you to school? (2026-12-05, ready, posted manually by Amir)
 - [x] [SPACE] What if you found a tiny planet in your backyard? (2026-12-06, ready, posted manually by Amir)
-- [ ] [HOME] What if your house could walk?
+- [x] [HOME] What if your house could walk? (2026-12-06, ready, posted manually by Amir)
 - [ ] [NATURE] What if it rained candy for one day?
 - [ ] [SIZE] What if everything in your room was giant?
 - [ ] [TIME] What if you woke up as your 80-year-old self?
