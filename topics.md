@@ -31,7 +31,7 @@
 - [x] [HOME] What if your house could walk? (2026-12-06, ready, posted manually by Amir)
 - [x] [NATURE] What if it rained candy for one day? (2026-12-06, ready, posted manually by Amir)
 - [x] [SIZE] What if everything in your room was giant? (2026-12-07, ready, posted manually by Amir)
-- [ ] [TIME] What if you woke up as your 80-year-old self?
+- [x] [TIME] What if you woke up as your 80-year-old self? (2026-12-07, ready, posted manually by Amir)
 - [ ] [CITY/FUTURE] What if your school had a robot teacher?
 - [ ] [OCEAN] What if a whale lived in your swimming pool?
 - [ ] [ANIMALS] What if your goldfish could grant wishes?
