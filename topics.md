@@ -34,4 +34,12 @@
 - [x] [TIME] What if you woke up as your 80-year-old self? (2026-12-07, ready, posted manually by Amir)
 - [x] [CITY/FUTURE] What if your school had a robot teacher? (2026-12-07, ready, posted manually by Amir)
 - [x] [OCEAN] What if a whale lived in your swimming pool? (2026-12-08, ready, posted manually by Amir)
-- [ ] [ANIMALS] What if your goldfish could grant wishes?
+- [x] [ANIMALS] What if your goldfish could grant wishes? (2026-12-08, ready, posted manually by Amir)
+- [ ] [SPACE] What if you could hear the stars sing?
+- [ ] [HOME] What if your bed could fly you anywhere at night?
+- [ ] [NATURE] What if every flower bloomed at once, in winter?
+- [ ] [SIZE] What if you could shrink into your own video game console?
+- [ ] [TIME] What if you could rewind your day by ten minutes?
+- [ ] [CITY/FUTURE] What if your city floated above the clouds?
+- [ ] [OCEAN] What if the tide never came back?
+- [ ] [ANIMALS] What if your cat ran a secret cafe at night?
