@@ -35,7 +35,7 @@
 - [x] [CITY/FUTURE] What if your school had a robot teacher? (2026-12-07, ready, posted manually by Amir)
 - [x] [OCEAN] What if a whale lived in your swimming pool? (2026-12-08, ready, posted manually by Amir)
 - [x] [ANIMALS] What if your goldfish could grant wishes? (2026-12-08, ready, posted manually by Amir)
-- [ ] [SPACE] What if you could hear the stars sing?
+- [x] [SPACE] What if you could hear the stars sing? (2026-12-08, ready, posted manually by Amir)
 - [ ] [HOME] What if your bed could fly you anywhere at night?
 - [ ] [NATURE] What if every flower bloomed at once, in winter?
 - [ ] [SIZE] What if you could shrink into your own video game console?
