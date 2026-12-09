@@ -36,7 +36,7 @@
 - [x] [OCEAN] What if a whale lived in your swimming pool? (2026-12-08, ready, posted manually by Amir)
 - [x] [ANIMALS] What if your goldfish could grant wishes? (2026-12-08, ready, posted manually by Amir)
 - [x] [SPACE] What if you could hear the stars sing? (2026-12-08, ready, posted manually by Amir)
-- [ ] [HOME] What if your bed could fly you anywhere at night?
+- [x] [HOME] What if your bed could fly you anywhere at night? (2026-12-09, ready, posted manually by Amir)
 - [ ] [NATURE] What if every flower bloomed at once, in winter?
 - [ ] [SIZE] What if you could shrink into your own video game console?
 - [ ] [TIME] What if you could rewind your day by ten minutes?
