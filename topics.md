@@ -40,6 +40,6 @@
 - [x] [NATURE] What if every flower bloomed at once, in winter? (2026-12-09, ready, posted manually by Amir)
 - [x] [SIZE] What if you could shrink into your own video game console? (2026-12-09, ready, posted manually by Amir)
 - [x] [TIME] What if you could rewind your day by ten minutes? (2026-12-10, ready, posted manually by Amir)
-- [x] [CITY/FUTURE] What if your city floated above the clouds? (2026-12-10, publishing by routine)
+- [x] [CITY/FUTURE] What if your city floated above the clouds? (2026-12-10, ready, Windsor upload refused: daily limit 1/day reached — to post manually)
 - [ ] [OCEAN] What if the tide never came back?
 - [ ] [ANIMALS] What if your cat ran a secret cafe at night?
