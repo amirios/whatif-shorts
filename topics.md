@@ -44,7 +44,7 @@
 - [x] [OCEAN] What if the tide never came back? (2026-12-10, ready, Windsor upload refused: daily limit 1/day reached — to post manually)
 - [x] [ANIMALS] What if your cat ran a secret cafe at night? (2026-12-11, https://www.youtube.com/watch?v=yhQdRqRqfrU)
 - [x] [SPACE] What if you could ride a shooting star home? (2026-12-11, ready, Windsor upload refused: daily limit 1/day reached — to post manually)
-- [x] [HOME] What if your house plants came alive at night? (2026-12-11, publishing by routine)
+- [x] [HOME] What if your house plants came alive at night? (2026-12-11, ready, Windsor upload refused: daily limit 1/day reached — to post manually)
 - [ ] [NATURE] What if it rained upwards for one day?
 - [ ] [SIZE] What if you woke up the size of your phone?
 - [ ] [TIME] What if you could pause the world, but only on weekends?
