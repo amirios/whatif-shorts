@@ -42,4 +42,4 @@
 - [x] [TIME] What if you could rewind your day by ten minutes? (2026-12-10, ready, posted manually by Amir)
 - [x] [CITY/FUTURE] What if your city floated above the clouds? (2026-12-10, ready, Windsor upload refused: daily limit 1/day reached — to post manually)
 - [x] [OCEAN] What if the tide never came back? (2026-12-10, ready, Windsor upload refused: daily limit 1/day reached — to post manually)
-- [ ] [ANIMALS] What if your cat ran a secret cafe at night?
+- [x] [ANIMALS] What if your cat ran a secret cafe at night? (2026-12-11, publishing by routine)
