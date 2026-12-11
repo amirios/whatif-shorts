@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import * as P from './props.js';
+
+// =================== WHAT IF YOUR HOUSE PLANTS CAME ALIVE AT NIGHT? ===================
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(62, W / H, 0.02, 200); scene.add(camera);
+scene.fog = new THREE.FogExp2(0x203040, 0.02);
+let seed = 4242;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pick = (a) => a[Math.floor(rnd() * a.length) % a.length];
+const M = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({color, roughness: 0.8}, o));
+const GLOW = (c, o = 1) => new THREE.MeshBasicMaterial({color: c, transparent: o < 1, opacity: o});
+const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+const cyl = (a, b, h, m, s = 16) => new THREE.Mesh(new THREE.CylinderGeometry(a, b, h, s), m);
+const sph = (r, m, a = 16, b = 12) => new THREE.Mesh(new THREE.SphereGeometry(r, a, b), m);
+const at = (o, x, y, z, ry = 0) => { o.position.set(x, y, z); o.rotation.y = ry; return o; };
+const sm = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+const lerp = (a, b, k) => a + (b - a) * k;
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+function sign(text, w, h, bg, fg, font = 'bold 60px sans-serif', lh = 64, res = 512, basic = false) {
+  const t = canvasTex(res, Math.round(res * h / w), (x, cw, ch) => { if (bg) { x.fillStyle = bg; x.fillRect(0, 0, cw, ch); } x.fillStyle = fg; x.font = font; x.textAlign = 'center'; x.textBaseline = 'middle'; text.split('\n').forEach((l, i, a) => x.fillText(l, cw / 2, ch / 2 + (i - (a.length - 1) / 2) * lh)); });
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), basic ? new THREE.MeshBasicMaterial({map: t, transparent: !bg, side: THREE.DoubleSide}) : new THREE.MeshStandardMaterial({map: t, roughness: 0.9, transparent: !bg, side: THREE.DoubleSide}));
+}
+const DOT = canvasTex(64, 64, (x) => { const g = x.createRadialGradient(32, 32, 0, 32, 32, 31); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(255,255,255,0.7)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); });
+const SOFT = canvasTex(64, 64, (x) => { const g = x.createRadialGradient(32, 32, 0, 32, 32, 31); g.addColorStop(0, 'rgba(255,255,255,0.8)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); });
+const ADD = (color = 0xffffff, o = 1) => new THREE.SpriteMaterial({map: DOT, color, transparent: true, opacity: o, depthWrite: false, blending: THREE.AdditiveBlending, fog: false});
+const glowSprite = (col, s, o = 1) => { const sp = new THREE.Sprite(ADD(col, o)); sp.scale.set(s, s, 1); return sp; };
+const texRep = (tex, rx, ry) => { const t = tex.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; };
+const woodTex = canvasTex(512, 512, (x, w, h) => { const n = 8;
+  for (let i = 0; i < n; i++) { const hue = 26 + rnd() * 8, l = 50 + rnd() * 12; x.fillStyle = `hsl(${hue},45%,${l}%)`; x.fillRect(0, i * h / n, w, h / n);
+    for (let k = 0; k < 10; k++) { x.strokeStyle = `hsla(${hue - 6},50%,${l - 15}%,0.4)`; x.lineWidth = 1 + rnd() * 2; x.beginPath(); const yy = i * h / n + 4 + rnd() * (h / n - 8); x.moveTo(0, yy); for (let xx = 0; xx <= w; xx += 16) x.lineTo(xx, yy + Math.sin(xx * 0.02 + k) * 2); x.stroke(); }
+    x.fillStyle = 'rgba(60,30,10,0.5)'; x.fillRect(0, i * h / n, w, 2); } });
+const WOOD = (rx = 1, ry = 1, col = 0xffffff) => M(col, {map: texRep(woodTex, rx, ry), roughness: 0.7});
+const checkTex = (a, b) => canvasTex(128, 128, (x, w, h) => { for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { x.fillStyle = (i + j) % 2 ? a : b; x.fillRect(i * 64, j * 64, 64, 64); } x.strokeStyle = 'rgba(0,0,0,0.12)'; x.lineWidth = 2; x.strokeRect(0, 0, 128, 128); });
+const leafWall = (base, leaf) => canvasTex(256, 256, (x, w, h) => { x.fillStyle = base; x.fillRect(0, 0, w, h); x.fillStyle = leaf; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.save(); x.translate(i * 64 + 32 + (j % 2) * 16, j * 64 + 32); x.rotate((i + j) * 0.9); x.beginPath(); x.ellipse(0, 0, 6, 14, 0, 0, 7); x.fill(); x.restore(); } });
+const nightTex = (w, h, moonX = 0.7, city = true) => canvasTex(w, h, (x, cw, ch) => { const g = x.createLinearGradient(0, 0, 0, ch); g.addColorStop(0, '#13205a'); g.addColorStop(0.7, '#3d4aa0'); g.addColorStop(1, '#7a6ab8'); x.fillStyle = g; x.fillRect(0, 0, cw, ch);
+  for (let i = 0; i < 90; i++) { x.fillStyle = `rgba(255,255,255,${0.4 + rnd() * 0.6})`; x.fillRect(rnd() * cw, rnd() * ch * 0.75, 2, 2); }
+  x.fillStyle = 'rgba(255,246,216,0.25)'; x.beginPath(); x.arc(cw * moonX, ch * 0.25, ch * 0.13, 0, 7); x.fill(); x.fillStyle = '#fff6d8'; x.beginPath(); x.arc(cw * moonX, ch * 0.25, ch * 0.09, 0, 7); x.fill();
+  if (city) { for (let i = 0; i < 14; i++) { const bx = i * cw / 14, bh = ch * (0.12 + rnd() * 0.25); x.fillStyle = '#1c1c48'; x.fillRect(bx, ch - bh, cw / 14 - 3, bh); x.fillStyle = '#ffd27a'; for (let k = 0; k < 5; k++) if (rnd() < 0.6) x.fillRect(bx + 4 + rnd() * (cw / 14 - 12), ch - bh + 6 + rnd() * (bh - 12), 4, 5); } } });
+const TWINKLE = [];
+function twinkleLights(G, from, to, n = 24, sag = 0.2) { const fl = P.fairyLights(rnd, from, to, n, sag); G.add(fl); fl.children.forEach((b, i) => TWINKLE.push([b, i * 1.7 + rnd() * 3])); return fl; }
+function mugT(col) { const g = new THREE.Group(), m = M(col, {roughness: 0.5}); g.add(at(cyl(0.04, 0.035, 0.09, m, 12), 0, 0.045, 0)); g.add(at(cyl(0.036, 0.036, 0.005, M(0x6b4226), 12), 0, 0.085, 0)); const h = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.007, 6, 10, Math.PI), m); h.position.set(0.042, 0.045, 0); h.rotation.z = -Math.PI / 2; g.add(h); return g; }
+function books(n = 3) { const g = new THREE.Group(); for (let j = 0; j < n; j++) { const b = box(0.2 + rnd() * 0.06, 0.035, 0.15, M(pick([0xe07a5f, 0x3d405b, 0x81b29a, 0xf2cc8f, 0x8ecae6, 0xffadad]))); b.position.y = 0.018 + j * 0.036; b.rotation.y = (rnd() - 0.5) * 0.4; g.add(b); } return g; }
+const STEAM = [];
+function steam(G, x, y, z, n = 3, s = 0.08, col = 0xffffff, o = 0.4) { for (let i = 0; i < n; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: SOFT, color: col, transparent: true, opacity: o, depthWrite: false})); sp.scale.set(s, s, 1); G.add(sp); STEAM.push([sp, x, y, z, i / n, s, o]); } }
+
+// ======================================================================
+// LIVING PLANTS
+// ======================================================================
+const ALIVE = [];
+const POTS = [0xe07a5f, 0xf2cc8f, 0xffffff, 0x8ecae6, 0xffadad, 0xbdb2ff, 0xffd166, 0x06d6a0, 0xef476f, 0xc86b4a, 0xf4f1de];
+const LEAF = [0x3f9d5a, 0x5cb85c, 0x2e8b57, 0x7cc46a, 0x4caf7a, 0x66bb44];
+const leafMats = LEAF.map(c => M(c, {flatShading: true, roughness: 0.6, side: THREE.DoubleSide}));
+const monGeo = (() => { const s = new THREE.Shape(); const N = 40, pts = [];
+  for (let i = 0; i <= N; i++) { const a = -Math.PI / 2 + i / N * Math.PI * 2; const r = 1; let x = Math.cos(a) * 0.42 * r, y = 0.5 + Math.sin(a) * 0.5; if (y < 0.12) { x *= 0.7; } pts.push([x, y, a]); }
+  s.moveTo(0, 0.02); const slits = [0.22, 0.42, 0.62, 0.8];
+  for (let i = 0; i <= N; i++) { const [x, y] = pts[i]; s.lineTo(x, y); for (const sy of slits) { if (i > 0) { const py = pts[i - 1][1]; if ((py - sy) * (y - sy) < 0 && Math.abs(x) > 0.15) { s.lineTo(x * 0.35, sy + 0.02); s.lineTo(x * 0.98, sy + 0.04); } } } }
+  const g = new THREE.ShapeGeometry(s); return g; })();
+const heartGeo = (() => { const s = new THREE.Shape(); s.moveTo(0, 0); s.bezierCurveTo(0.5, 0.3, 0.6, 0.9, 0, 1.0); s.bezierCurveTo(-0.6, 0.9, -0.5, 0.3, 0, 0); return new THREE.ShapeGeometry(s); })();
+const bladeGeo = (() => { const s = new THREE.Shape(); s.moveTo(-0.5, 0); s.quadraticCurveTo(-0.6, 0.6, 0, 1); s.quadraticCurveTo(0.6, 0.6, 0.5, 0); s.lineTo(-0.5, 0); return new THREE.ShapeGeometry(s); })();
+const snakeTex = canvasTex(64, 256, (x, w, h) => { x.fillStyle = '#2f7a46'; x.fillRect(0, 0, w, h); x.fillStyle = '#4fa86a'; for (let i = 0; i < 14; i++) { x.fillRect(0, i * 18 + rnd() * 6, w, 5); } x.fillStyle = '#e8d860'; x.fillRect(0, 0, 6, h); x.fillRect(w - 6, 0, 6, h); });
+function face(g, r, y, z, big = false) {
+  const eyes = [];
+  for (const s of [-1, 1]) { const e = new THREE.Group(); const w = sph(r, M(0xffffff, {roughness: 0.3}), 14, 10); w.scale.z = 0.55; e.add(w);
+    const p = sph(r * 0.55, new THREE.MeshBasicMaterial({color: 0x161616}), 10, 8); p.position.z = r * 0.4; p.scale.z = 0.45; e.add(p);
+    const hl = sph(r * 0.18, GLOW(0xffffff), 6, 4); hl.position.set(r * 0.2, r * 0.25, r * 0.62); e.add(hl);
+    const lid = sph(r * 1.06, M(0x2e8b57, {roughness: 0.7}), 14, 8, 0); lid.scale.set(1, 1, 0.6); lid.visible = false; e.add(lid); e.userData.lid = lid; e.userData.pupil = p;
+    e.position.set(s * r * 1.3, y, z); g.add(e); eyes.push(e); }
+  for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.CircleGeometry(r * 0.55, 10), new THREE.MeshBasicMaterial({color: 0xff7fa8, transparent: true, opacity: 0.75})); b.position.set(s * r * 2.5, y - r * 1.1, z - r * 0.25); b.rotation.y = s * 0.35; g.add(b); }
+  const mouth = new THREE.Mesh(new THREE.TorusGeometry(r * 0.6, r * 0.14, 6, 10, Math.PI), new THREE.MeshBasicMaterial({color: 0x2a1a1a})); mouth.rotation.z = Math.PI; mouth.position.set(0, y - r * 1.05, z + r * 0.05); g.add(mouth);
+  return {eyes, mouth};
+}
+function alivePlant(kind, s = 1, o = {}) {
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const pc = o.pot ?? pick(POTS);
+  const rt = 0.13 * s, rb = 0.1 * s, h = 0.22 * s;
+  body.add(at(cyl(rt, rb, h, M(pc, {roughness: 0.55}), 20), 0, h / 2, 0));
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(rt, 0.014 * s, 6, 20), M(pc, {roughness: 0.5})); rim.rotation.x = Math.PI / 2; rim.position.y = h; body.add(rim);
+  body.add(at(cyl(rt * 0.93, rt * 0.93, 0.01, M(0x5a3a22), 16), 0, h - 0.012 * s, 0));
+  if (rnd() < 0.55) body.add(at(cyl(lerp(rb, rt, 0.85) + 0.003, lerp(rb, rt, 0.7) + 0.003, 0.035 * s, M(pick([0xffffff, 0xffd166, 0xef476f, 0x118ab2, 0x073b4c])), 20), 0, h * 0.78, 0));
+  const fc = o.noface ? {eyes: [], mouth: null} : face(body, 0.027 * s, h * 0.5, lerp(rb, rt, 0.5) + 0.002);
+  const crown = new THREE.Group(); crown.position.y = h; body.add(crown);
+  const parts = []; const lm = () => pick(leafMats);
+  if (kind === 'bush') { const n = 10 + Math.floor(rnd() * 6); const mm = lm();
+    for (let i = 0; i < n; i++) { const l = new THREE.Mesh(new THREE.ConeGeometry(0.07 * s, (0.35 + rnd() * 0.3) * s, 5), mm); const a = rnd() * 6.28, tl = 0.3 + rnd() * 0.7; l.position.set(Math.cos(a) * 0.05 * s, (0.17 + rnd() * 0.12) * s, Math.sin(a) * 0.05 * s); l.rotation.set(Math.sin(a) * tl, 0, -Math.cos(a) * tl); crown.add(l); } }
+  if (kind === 'snake') { const mm = M(0xffffff, {map: snakeTex, side: THREE.DoubleSide, roughness: 0.6});
+    for (let i = 0; i < 7; i++) { const b = new THREE.Mesh(bladeGeo, mm); const hh = (0.45 + rnd() * 0.35) * s; b.scale.set(0.09 * s, hh, 1); const a = i / 7 * 6.28 + rnd(); b.position.set(Math.cos(a) * 0.05 * s, 0, Math.sin(a) * 0.05 * s); b.rotation.set(Math.sin(a) * 0.18, a, -Math.cos(a) * 0.18); crown.add(b); } }
+  if (kind === 'cactus') { const cm = M(0x5fae5a, {flatShading: true, roughness: 0.7});
+    const bd = new THREE.Mesh(new THREE.CapsuleGeometry(0.075 * s, 0.22 * s, 4, 10), cm); bd.position.y = 0.17 * s; crown.add(bd);
+    for (let k = 0; k < 16; k++) { const sp = sph(0.005 * s, GLOW(0xfff8e0), 4, 3); const a = rnd() * 6.28, yy = 0.06 + rnd() * 0.26; sp.position.set(Math.cos(a) * 0.078 * s, yy * s, Math.sin(a) * 0.078 * s); crown.add(sp); }
+    const fl = new THREE.Group(); for (let k = 0; k < 6; k++) { const pt = sph(0.025 * s, M(0xff5fa2, {roughness: 0.5}), 8, 6); pt.scale.set(1, 0.5, 1.6); const a = k / 6 * 6.28; pt.position.set(Math.cos(a) * 0.025 * s, 0, Math.sin(a) * 0.025 * s); pt.rotation.y = -a; fl.add(pt); } fl.add(sph(0.015 * s, M(0xffe066), 8, 6)); fl.position.y = 0.38 * s; crown.add(fl);
+    for (const sd of [-1, 1]) { const arm = new THREE.Group(); arm.position.set(sd * 0.07 * s, 0.2 * s, 0); const a1 = new THREE.Mesh(new THREE.CapsuleGeometry(0.035 * s, 0.07 * s, 4, 8), cm); a1.rotation.z = Math.PI / 2; a1.position.x = sd * 0.05 * s; arm.add(a1);
+      const up = new THREE.Group(); up.position.x = sd * 0.1 * s; const a2 = new THREE.Mesh(new THREE.CapsuleGeometry(0.033 * s, 0.1 * s, 4, 8), cm); a2.position.y = 0.06 * s; up.add(a2); arm.add(up); crown.add(arm); parts.push({type: 'arm', g: arm, up, sd}); } }
+  if (kind === 'monstera') { const sm2 = M(0x4a8a3a); const n = o.leaves ?? 7;
+    for (let i = 0; i < n; i++) { const st = new THREE.Group(); const a = i / n * 6.28 + rnd() * 0.5, tl = 0.25 + rnd() * 0.45, len = (0.45 + rnd() * 0.35) * s;
+      st.add(at(cyl(0.008 * s, 0.01 * s, len, sm2, 5), 0, len / 2, 0)); const lf = new THREE.Group(); lf.position.y = len; const lm2 = new THREE.Mesh(monGeo, lm()); lm2.scale.setScalar(0.34 * s); lm2.rotation.x = -0.9 - rnd() * 0.4; lf.add(lm2);
+      lf.add(at(box(0.006 * s, 0.32 * s, 0.004, M(0xa8d878)), 0, 0, 0)); lf.children[1].rotation.x = lm2.rotation.x; lf.children[1].position.set(0, Math.cos(lm2.rotation.x) * 0.16 * s, Math.sin(lm2.rotation.x) * 0.16 * s); st.add(lf);
+      st.rotation.order = 'YXZ'; st.rotation.set(tl, a, 0); crown.add(st); parts.push({type: 'stem', g: st, base: tl, a, lf}); } }
+  if (kind === 'tulip') { for (let i = 0; i < 5; i++) { const st = new THREE.Group(); const len = (0.3 + rnd() * 0.15) * s; st.add(at(cyl(0.006 * s, 0.006 * s, len, M(0x4a9a3a), 5), 0, len / 2, 0)); const col = pick([0xff4d6d, 0xffd166, 0xff8fab, 0xf72585, 0xffffff]);
+      const cup = sph(0.045 * s, M(col, {roughness: 0.5}), 10, 8, 0); cup.scale.set(1, 1.3, 1); cup.position.y = len + 0.03 * s; st.add(cup); const lf = new THREE.Mesh(bladeGeo, lm()); lf.scale.set(0.06 * s, 0.22 * s, 1); lf.rotation.z = 0.4; st.add(lf);
+      const a = i / 5 * 6.28; st.rotation.set(Math.sin(a) * 0.25, 0, -Math.cos(a) * 0.25); crown.add(st); parts.push({type: 'sway', g: st, bx: st.rotation.x, bz: st.rotation.z}); } }
+  if (kind === 'succulent') { for (let r2 = 0; r2 < 3; r2++) for (let i = 0; i < 7; i++) { const l = new THREE.Mesh(new THREE.ConeGeometry(0.03 * s, 0.11 * s * (1 - r2 * 0.22), 5), M(pick([0x8fd3c0, 0x7fbfa8, 0xb8a0d8, 0xa8d8b0]), {flatShading: true})); const a = i / 7 * 6.28 + r2 * 0.45, tl = 1.2 - r2 * 0.35; l.position.set(Math.cos(a) * 0.03 * s, 0.03 * s + r2 * 0.015 * s, Math.sin(a) * 0.03 * s); l.rotation.set(Math.sin(a) * tl, 0, -Math.cos(a) * tl); crown.add(l); } }
+  if (kind === 'fern') { const mm = lm(); for (let i = 0; i < 9; i++) { const fr = new THREE.Group(); const a = i / 9 * 6.28 + rnd() * 0.3; let parent = fr;
+      for (let k = 0; k < 5; k++) { const sg = new THREE.Group(); sg.position.y = k ? 0.08 * s : 0; sg.rotation.x = k ? 0.28 : 0; sg.add(at(cyl(0.004 * s, 0.005 * s, 0.08 * s, M(0x3a7a2a), 4), 0, 0.04 * s, 0));
+        for (const sd of [-1, 1]) { const lf = new THREE.Mesh(bladeGeo, mm); lf.scale.set(0.035 * s, 0.07 * s * (1 - k * 0.12), 1); lf.position.y = 0.04 * s; lf.rotation.z = sd * 1.2; sg.add(lf); }
+        parent.add(sg); parent = sg; }
+      fr.rotation.order = 'YXZ'; fr.rotation.set(0.5, a, 0); crown.add(fr); parts.push({type: 'frond', g: fr, a}); } }
+  if (kind === 'sunflower') { const len = 0.5 * s; crown.add(at(cyl(0.01 * s, 0.012 * s, len, M(0x5a9a3a), 6), 0, len / 2, 0)); const hd = new THREE.Group(); hd.position.y = len;
+    for (let k = 0; k < 14; k++) { const pt = new THREE.Mesh(bladeGeo, M(0xffc300, {side: THREE.DoubleSide})); pt.scale.set(0.04 * s, 0.09 * s, 1); pt.rotation.z = k / 14 * 6.28; pt.position.z = 0.005; hd.add(pt); }
+    const disc = cyl(0.055 * s, 0.055 * s, 0.02 * s, M(0x6b3e1e), 16); disc.rotation.x = Math.PI / 2; disc.position.z = 0.012; hd.add(disc);
+    for (const sd of [-1, 1]) { const e = sph(0.012 * s, GLOW(0x111111), 8, 6); e.position.set(sd * 0.02 * s, 0.01 * s, 0.025 * s); hd.add(e); }
+    for (const sd of [-1, 1]) { const lf = new THREE.Mesh(bladeGeo, lm()); lf.scale.set(0.08 * s, 0.16 * s, 1); lf.position.y = 0.22 * s; lf.rotation.z = sd * 1.1; crown.add(lf); }
+    crown.add(hd); parts.push({type: 'head', g: hd}); }
+  g.userData = {body, crown, eyes: fc.eyes, mouth: fc.mouth, parts, ph: rnd() * 6.28, kind, s, wake: o.wake ?? -9, dance: o.dance ?? 1, set: o.set, ry0: 0};
+  ALIVE.push(g); return g;
+}
+function vineChain(n, seg, s = 1, leafEvery = 1) {
+  const root = new THREE.Group(); const segs = []; let parent = root; const mm = pick(leafMats);
+  for (let i = 0; i < n; i++) { const sg = new THREE.Group(); sg.position.y = i ? -seg : 0; sg.add(at(cyl(0.006 * s, 0.007 * s, seg, M(0x4a8a3a), 5), 0, -seg / 2, 0));
+    if (i % leafEvery === 0) { const lf = new THREE.Mesh(heartGeo, i % 3 === 0 ? leafMats[3] : mm); lf.scale.setScalar(0.075 * s * (0.8 + 0.3 * Math.sin(i))); lf.position.y = -seg * 0.5; lf.rotation.set(0.4, (i % 2 ? 1 : -1) * 0.9, (i % 2 ? 1 : -1) * 2.2); sg.add(lf); }
+    parent.add(sg); segs.push(sg); parent = sg; }
+  root.userData.segs = segs; root.userData.tip = parent; return root;
+}
+function hangingPot(G, x, y, z, len, n, col) { const g = new THREE.Group(); for (const a of [0, 2.1, 4.2]) { const c = cyl(0.003, 0.003, len, M(0xd9c3a5), 3); c.position.set(Math.cos(a) * 0.06, -len / 2, Math.sin(a) * 0.06); c.rotation.set(Math.sin(a) * 0.06, 0, -Math.cos(a) * 0.06); g.add(c); }
+  const pot = sph(0.12, M(col, {roughness: 0.5}), 14, 8, 0); pot.scale.y = 0.7; const pb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 8, 0, 6.29, Math.PI / 2, Math.PI / 2), M(col, {roughness: 0.5})); pb.position.y = -len; g.add(pb);
+  const vines = []; for (let k = 0; k < 4; k++) { const v = vineChain(n + Math.floor(rnd() * 4), 0.08); const a = k * 1.6 + rnd(); v.position.set(Math.cos(a) * 0.1, -len, Math.sin(a) * 0.1); g.add(v); vines.push([v, rnd() * 6]); }
+  g.position.set(x, y, z); G.add(g); HANG.push(...vines); return g; }
+const HANG = [];
+
+// ---------- lights ----------
+scene.background = new THREE.Color(0x101830);
+const hemi = new THREE.HemisphereLight(0xfff0e0, 0x6a5a70, 1.0); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff0d8, 1.0); scene.add(sun); scene.add(sun.target);
+const SPORES = [];
+function spores(G, n, c, sp, col) { const d = P.dust(rnd, n, 0.035, c, sp, col); G.add(d); SPORES.push(d); return d; }
+
+// =====================================================================
+// SET B — BEDROOM at midnight (x = 0)
+// =====================================================================
+const BX = 0; const B = new THREE.Group(); B.position.x = BX; scene.add(B);
+let VINE_TAP, CACTUS;
+{ const fl = new THREE.Mesh(new THREE.PlaneGeometry(5, 5.2), WOOD(4, 4, 0xd8b088)); fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0, 1.4); B.add(fl);
+  const wm = M(0xffffff, {map: texRep(leafWall('#6f8fd0', '#86a8e8'), 4, 2)});
+  B.add(at(box(5, 2.6, 0.1, wm), 0, 1.3, -1.2), at(box(0.1, 2.6, 5.2, wm), -2.5, 1.3, 1.4), at(box(0.1, 2.6, 5.2, wm), 2.5, 1.3, 1.4), at(box(5, 2.6, 0.1, wm), 0, 1.3, 4.0));
+  B.add(at(box(5, 0.05, 5.2, M(0xa8b8f0)), 0, 2.62, 1.4)); for (let i = 0; i < 30; i++) { const st = new THREE.Mesh(new THREE.CircleGeometry(0.035, 5), GLOW(pick([0xcfff9a, 0xfff8b0]))); st.rotation.x = Math.PI / 2; st.position.set(-2.2 + rnd() * 4.4, 2.59, -1.0 + rnd() * 4.8); B.add(st); }
+  B.add(at(box(5, 0.1, 0.03, M(0xf2efe8)), 0, 0.05, -1.14));
+  const bed = P.bed(rnd); bed.position.z = -0.05; B.add(bed);
+  B.add(at(box(1.64, 0.13, 1.3, M(0xffc8dd, {roughness: 1})), 0, 0.48, 0.45));
+  for (let i = 0; i < 6; i++) B.add(at(box(1.65, 0.005, 0.07, M(0xffffff)), 0, 0.548, -0.08 + i * 0.21));
+  // window on the right wall (x=+2.5) with moon + curtains
+  const win = new THREE.Group(); win.add(new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.2), new THREE.MeshBasicMaterial({map: nightTex(260, 240, 0.35)})));
+  for (const [w, h, xx, yy] of [[1.4, 0.06, 0, 0.63], [1.4, 0.06, 0, -0.63], [0.06, 1.3, -0.67, 0], [0.06, 1.3, 0.67, 0], [0.04, 1.2, 0, 0], [1.3, 0.04, 0, 0]]) win.add(at(box(w, h, 0.06, M(0xf2efe8)), xx, yy, 0.02));
+  win.add(at(box(1.5, 0.06, 0.24, M(0xf2efe8)), 0, -0.66, 0.1));
+  for (let i = 0; i < 4; i++) { const p = alivePlant(pick(['succulent', 'cactus', 'bush', 'succulent']), 0.45, {set: 'B', dance: 0.2}); p.position.set(-0.5 + i * 0.33, -0.63, 0.12); win.add(p); }
+  win.position.set(2.44, 1.45, 1.2); win.rotation.y = -Math.PI / 2; B.add(win);
+  for (const s of [-1, 1]) { const c = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 1.7, 4, 8), M(0xbde0fe, {side: THREE.DoubleSide, roughness: 1})); c.position.set(2.38, 1.5, 1.2 + s * 0.85); c.rotation.y = -Math.PI / 2; B.add(c); }
+  const moonL = new THREE.SpotLight(0xb0c4ff, 9, 9, 0.6, 0.6, 1.1); moonL.position.set(3.4, 2.4, 1.2); moonL.target.position.set(0, 0.3, 0.6); B.add(moonL, moonL.target);
+  const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.0), new THREE.MeshBasicMaterial({map: SOFT, color: 0x9ab0ff, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide})); beam.position.set(1.2, 0.95, 1.0); beam.rotation.set(0, 0, 0.45); B.add(beam);
+  // nightstands
+  for (const s of [-1, 1]) { const ns = new THREE.Group(); ns.add(at(box(0.5, 0.55, 0.42, WOOD(1, 1, 0xf0d8c0)), 0, 0.275, 0)); ns.add(at(box(0.44, 0.15, 0.02, M(0xffffff)), 0, 0.38, 0.215)); ns.add(at(sph(0.02, M(0xd4af37)), 0, 0.38, 0.23)); ns.position.set(s * 1.12, 0, -0.85); B.add(ns); }
+  { const l = P.lamp(rnd, true); l.position.set(1.25, 0.55, -0.95); l.scale.setScalar(0.8); B.add(l); l.traverse(o => { if (o.isPointLight) o.intensity = 1.6; }); }
+  // right nightstand (x=-1.12): the tiny cactus, alarm clock 00:00, empty glass, phone
+  CACTUS = alivePlant('cactus', 1.25, {set: 'B', pot: 0xff8fab, dance: 0}); CACTUS.position.set(-1.05, 0.55, -0.78); CACTUS.rotation.y = 0.75; B.add(CACTUS);
+  const ac = new THREE.Group(); ac.add(box(0.22, 0.11, 0.08, M(0x2b2d31))); const acs = sign('00:00', 0.19, 0.075, '#100808', '#59ff9a', 'bold 100px monospace', 100, 256, true); acs.position.z = 0.041; ac.add(acs); ac.position.set(-1.28, 0.605, -0.92); ac.rotation.y = 0.5; B.add(ac);
+  B.add(at(glowSprite(0x59ff9a, 0.28, 0.35), -1.26, 0.61, -0.88));
+  B.add(at(cyl(0.035, 0.03, 0.12, new THREE.MeshStandardMaterial({color: 0xdff4ff, transparent: true, opacity: 0.45, roughness: 0.05})), -0.9, 0.61, -1.0));
+  { const n = sign('water\nplants!', 0.09, 0.09, '#fff07a', '#d62828', 'bold 70px sans-serif', 76, 128); n.rotation.x = -Math.PI / 2; n.rotation.z = 0.4; n.position.set(-1.25, 0.552, -0.7); B.add(n); }
+  { const ph = new THREE.Group(); ph.add(box(0.07, 0.008, 0.14, M(0x111111))); const ps = sign('00:00\nZzz', 0.06, 0.12, '#1a3a2a', '#ffffff', 'bold 80px sans-serif', 90, 128, true); ps.rotation.x = -Math.PI / 2; ps.position.y = 0.005; ph.add(ps); ph.position.set(-0.85, 0.555, -0.72); ph.rotation.y = -0.3; B.add(ph); }
+  B.add(at(books(3), -1.2, 0.55, -0.72));
+  // hanging pothos above the right nightstand: the vine that taps your shoulder
+  { const g = new THREE.Group(); for (const a of [0, 2.1, 4.2]) { const c = cyl(0.003, 0.003, 0.5, M(0xd9c3a5), 3); c.position.set(Math.cos(a) * 0.06, -0.25, Math.sin(a) * 0.06); g.add(c); }
+    const pb = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 8, 0, 6.29, Math.PI / 2, Math.PI / 2), M(0xffd166, {roughness: 0.5})); pb.position.y = -0.5; g.add(pb);
+    const f = face(pb, 0.034, -0.06, 0.125); g.userData.face = f;
+    for (let k = 0; k < 3; k++) { const v = vineChain(6 + k * 2, 0.08); const a = k * 2.1 + 0.5; v.position.set(Math.cos(a) * 0.1, -0.5, Math.sin(a) * 0.1); g.add(v); HANG.push([v, k * 2]); }
+    VINE_TAP = vineChain(11, 0.085, 1.3); VINE_TAP.position.set(0.0, -0.55, 0.1); g.add(VINE_TAP);
+    g.position.set(-0.85, 2.15, -0.3); g.rotation.y = 1.83; B.add(g); B.userData.hang = g; }
+  // corners: big plants
+  { const p = alivePlant('snake', 1.6, {set: 'B', dance: 0.2}); p.position.set(-2.05, 0, -0.75); p.rotation.y = 0.7; B.add(p); }
+  { const p = alivePlant('monstera', 1.5, {set: 'B', dance: 0.2}); p.position.set(2.0, 0, -0.7); p.rotation.y = -0.6; B.add(p); }
+  { const p = alivePlant('bush', 1.3, {set: 'B', dance: 0.2}); p.position.set(-2.1, 0, 3.4); p.rotation.y = 2.4; B.add(p); }
+  { const p = alivePlant('fern', 1.3, {set: 'B', dance: 0.2}); p.position.set(2.05, 0, 3.4); p.rotation.y = -2.4; B.add(p); }
+  // bookshelf on left wall packed with little plants
+  { const bs = P.bookshelf(rnd, 1.3, 1.9); bs.position.set(-2.3, 0, 1.6); bs.rotation.y = Math.PI / 2; B.add(bs);
+    for (let i = 0; i < 3; i++) { const p = alivePlant(pick(['succulent', 'tulip', 'cactus']), 0.5, {set: 'B', dance: 0.2}); p.position.set(-2.25, 1.92, 1.15 + i * 0.42); p.rotation.y = Math.PI / 2; B.add(p); } }
+  // desk with laptop at the foot of the room
+  { const d = P.desk(rnd); d.position.set(0.9, 0, 3.6); d.rotation.y = Math.PI; B.add(d); B.add(at(glowSprite(0x7fa8ff, 0.7, 0.3), 0.9, 1.0, 3.55)); const p = alivePlant('sunflower', 0.8, {set: 'B', dance: 0.2}); p.position.set(0.3, 0.775, 3.55); p.rotation.y = Math.PI; B.add(p); }
+  { const r = P.rug(rnd, 2.2, 1.4); r.position.set(0, 0, 2.2); B.add(r); }
+  B.add(at(P.frame(rnd, 0.5, 0.38), -0.55, 1.75, -1.14), at(P.frame(rnd, 0.32, 0.42), 0.1, 1.85, -1.14), at(P.frame(rnd, 0.44, 0.32), 0.7, 1.7, -1.14));
+  { const pst = sign('🌿 GROW 🌿', 0.9, 0.5, '#2a9d8f', '#fff3b0', 'bold 70px sans-serif', 80, 256); pst.position.set(-0.5, 1.6, 3.94); pst.rotation.y = Math.PI; B.add(pst); }
+  { const c = P.clock(rnd); c.userData.set(0, 0); c.position.set(0.9, 2.0, 3.94); c.rotation.y = Math.PI; B.add(c); }
+  twinkleLights(B, new THREE.Vector3(-2.3, 2.35, -1.1), new THREE.Vector3(2.3, 2.35, -1.1), 30, 0.25);
+  twinkleLights(B, new THREE.Vector3(-2.42, 2.35, -1.0), new THREE.Vector3(-2.42, 2.35, 3.8), 30, 0.25);
+  for (const [x, z] of [[1.2, 1.6], [-0.9, 2.9]]) hangingPot(B, x, 2.6, z, 0.45, 5, pick(POTS));
+  for (const [x, z, r] of [[0.95, 0.9, 0.3], [-0.6, 1.4, -0.4]]) { const s = box(0.12, 0.06, 0.25, M(0xff9aa2, {roughness: 1})); s.position.set(x, 0.03, z); s.rotation.y = r; B.add(s); }
+  { const wc = new THREE.Group(); wc.add(at(cyl(0.12, 0.1, 0.22, M(0x8ecae6, {metalness: 0.4, roughness: 0.4}), 14), 0, 0.11, 0)); const sp = cyl(0.015, 0.02, 0.3, M(0x8ecae6, {metalness: 0.4})); sp.rotation.z = -0.9; sp.position.set(0.18, 0.2, 0); wc.add(sp); wc.rotation.z = Math.PI / 2 - 0.1; wc.position.set(1.6, 0.12, 2.3); B.add(wc); }
+  spores(B, 120, new THREE.Vector3(0, 1.2, 1.0), new THREE.Vector3(4.6, 2.2, 4.5), 0xb8ffb0);
+  B.userData.dust = P.dust(rnd, 120, 0.02, new THREE.Vector3(0.8, 1.0, 1.0), new THREE.Vector3(2.4, 1.6, 1.6), 0xdfe6ff); B.add(B.userData.dust);
+}
+
+// =====================================================================
+// SET L — LIVING ROOM, the plants' party (x = 40)
+// =====================================================================
+const LX = 40; const L = new THREE.Group(); L.position.x = LX; scene.add(L);
+let HERO, MONSTERA, NOTE, MYCAT, DISCO; const DISCO_L = [];
+{ const fl = new THREE.Mesh(new THREE.PlaneGeometry(8, 7.2), WOOD(5, 5, 0xe0b890)); fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0, 0); L.add(fl);
+  const wm = M(0xffffff, {map: texRep(leafWall('#f4a6b8', '#f8c4d0'), 6, 2)}), wm2 = M(0xffffff, {map: texRep(leafWall('#ffd6a5', '#ffe5c4'), 6, 2)});
+  // back wall with a big window opening x -0.4..2.0, y 0.7..2.4
+  L.add(at(box(3.6, 2.9, 0.1, wm), -2.2, 1.45, -3.55), at(box(2.0, 2.9, 0.1, wm), 3.0, 1.45, -3.55), at(box(2.4, 0.7, 0.1, wm), 0.8, 0.35, -3.55), at(box(2.4, 0.5, 0.1, wm), 0.8, 2.65, -3.55));
+  L.add(at(box(0.1, 2.9, 7.2, wm2), -4, 1.45, 0), at(box(0.1, 2.9, 7.2, wm2), 4, 1.45, 0), at(box(8, 2.9, 0.1, wm), 0, 1.45, 3.6), at(box(8, 0.05, 7.2, M(0xfff0f0)), 0, 2.9, 0));
+  const view = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.7), new THREE.MeshBasicMaterial({map: nightTex(480, 340, 0.72)})); view.position.set(0.8, 1.55, -3.7); L.add(view);
+  for (const [w, h, xx, yy] of [[2.5, 0.07, 0.8, 2.4], [2.5, 0.07, 0.8, 0.7], [0.07, 1.75, -0.4, 1.55], [0.07, 1.75, 2.0, 1.55], [0.05, 1.7, 0.8, 1.55], [2.4, 0.05, 0.8, 1.7]]) L.add(at(box(w, h, 0.08, M(0xffffff)), xx, yy, -3.5));
+  L.add(at(box(2.6, 0.06, 0.3, M(0xffffff)), 0.8, 0.7, -3.38));
+  for (let i = 0; i < 6; i++) { const p = alivePlant(pick(['succulent', 'cactus', 'tulip', 'succulent', 'bush']), 0.42, {set: 'L'}); p.position.set(-0.15 + i * 0.37, 0.73, -3.35); L.add(p); }
+  const moonL = new THREE.SpotLight(0xb8c8ff, 12, 12, 0.6, 0.6, 1.0); moonL.position.set(0.8, 2.6, -5.0); moonL.target.position.set(0.3, 0, 0); L.add(moonL, moonL.target);
+  const beam = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 4.5), new THREE.MeshBasicMaterial({map: SOFT, color: 0xa8b8ff, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false})); beam.rotation.x = -Math.PI / 2; beam.position.set(0.7, 0.01, -1.6); L.add(beam);
+  // curtains
+  for (const s of [-1, 1]) { const c = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 2.2, 4, 8), M(0xfff3b0, {side: THREE.DoubleSide, roughness: 1})); c.position.set(0.8 + s * 1.45, 1.6, -3.45); L.add(c); }
+  L.add(at(box(3.6, 0.04, 0.04, M(0xd4af37, {metalness: 0.7})), 0.8, 2.72, -3.43));
+  // THE BIG MONSTERA (left of the window)
+  MONSTERA = alivePlant('monstera', 2.4, {set: 'L', pot: 0xffffff, leaves: 11, dance: 0.35}); MONSTERA.position.set(-1.0, 0, -2.75); MONSTERA.rotation.y = 0.35; L.add(MONSTERA);
+  { // the note, held by the front leaf
+    const nt = canvasTex(320, 400, (x, w, h) => { x.fillStyle = '#fffdf2'; x.fillRect(0, 0, w, h); x.strokeStyle = '#a8c8ff'; x.lineWidth = 2; for (let y = 60; y < h; y += 34) { x.beginPath(); x.moveTo(10, y); x.lineTo(w - 10, y); x.stroke(); } x.strokeStyle = '#ff9aa2'; x.beginPath(); x.moveTo(36, 0); x.lineTo(36, h); x.stroke();
+      x.fillStyle = '#1f3a93'; x.textAlign = 'center'; x.font = 'bold 58px cursive'; x.fillText('2 WEEKS.', w / 2, 100); x.fillText('NO WATER.', w / 2, 180); x.fillStyle = '#d62828'; x.font = 'bold 72px sans-serif'; x.fillText('>:(', w / 2, 270);
+      x.strokeStyle = '#2a7ad6'; x.lineWidth = 6; x.fillStyle = '#7fc8ff'; x.beginPath(); x.moveTo(110, 300); x.quadraticCurveTo(85, 345, 110, 365); x.quadraticCurveTo(135, 345, 110, 300); x.fill(); x.strokeStyle = '#d62828'; x.beginPath(); x.moveTo(80, 300); x.lineTo(140, 370); x.moveTo(140, 300); x.lineTo(80, 370); x.stroke();
+      x.fillStyle = '#3a7a3a'; x.font = 'italic 34px cursive'; x.fillText('- the plants', 220, 345); });
+    NOTE = new THREE.Group(); const pm = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.2, 6, 6), new THREE.MeshStandardMaterial({map: nt, side: THREE.DoubleSide, roughness: 0.9, emissive: 0xffffff, emissiveMap: nt, emissiveIntensity: 0.25})); NOTE.add(pm); NOTE.userData.mesh = pm;
+    L.add(NOTE); }
+  // sofa on the left wall + the unimpressed cat
+  { const so = P.sofa(rnd); so.position.set(-3.35, 0, 0.0); so.rotation.y = Math.PI / 2; L.add(so); so.traverse(o => { if (o.isMesh && o.material.color.getHex() !== 0xffffff) { } });
+    const bl = box(0.7, 0.03, 0.9, M(0xa0c4ff, {roughness: 1})); bl.position.set(-3.2, 0.52, 0.7); bl.rotation.y = 0.2; L.add(bl);
+    MYCAT = P.cat(rnd, 0xf2a65a); MYCAT.position.set(-3.25, 0.5, -0.45); MYCAT.rotation.y = Math.PI / 2 - 0.15; MYCAT.scale.setScalar(1.05); L.add(MYCAT);
+    MYCAT.userData.head.rotation.order = 'YXZ';
+    MYCAT.traverse(o => { if (o.isMesh && o.material.emissive && o.material.emissive.getHex() === 0x6ac030) { o.material = o.material.clone(); } });
+    // half-closed eyelids (unimpressed)
+    MYCAT.userData.lids = []; for (const sd of [-1, 1]) { const lid = new THREE.Mesh(new THREE.SphereGeometry(0.034, 12, 8, 0, 6.29, 0, Math.PI / 2), M(0xf2a65a)); lid.position.set(0.06 * sd, 0.02, 0.132); lid.rotation.x = 0.35; MYCAT.userData.head.add(lid); MYCAT.userData.lids.push(lid); }
+    for (const sd of [-1, 1]) { const ws = box(0.12, 0.003, 0.003, GLOW(0xffffff)); ws.position.set(sd * 0.09, -0.04, 0.14); ws.rotation.z = sd * 0.15; MYCAT.userData.head.add(ws); }
+    const tailOld = MYCAT.children.find(o => o.geometry && o.geometry.type === 'TubeGeometry'); if (tailOld) tailOld.visible = false;
+    const tail = new THREE.Group(); tail.position.set(0, 0.08, -0.25); let par = tail; MYCAT.userData.tail = [];
+    for (let i = 0; i < 6; i++) { const sg = new THREE.Group(); sg.position.y = i ? 0.06 : 0; sg.add(at(cyl(0.028, 0.032, 0.065, M(0xf2a65a, {roughness: 0.85}), 8), 0, 0.03, 0)); if (i === 5) sg.add(at(sph(0.03, M(0xfff1dc)), 0, 0.065, 0)); par.add(sg); par = sg; MYCAT.userData.tail.push(sg); }
+    tail.rotation.x = -1.0; MYCAT.add(tail);
+    { const y = sph(0.06, M(0xff4f6d, {roughness: 1})); y.position.set(-3.1, 0.56, 0.35); L.add(y); }
+    { const p = alivePlant('fern', 1.3, {set: 'L'}); p.position.set(-3.6, 0, -1.4); L.add(p); }
+    { const p = alivePlant('snake', 1.5, {set: 'L'}); p.position.set(-3.6, 0, 1.5); L.add(p); }
+    { const fl2 = new THREE.Group(); fl2.add(at(cyl(0.15, 0.18, 0.03, M(0x333333)), 0, 0.015, 0), at(cyl(0.015, 0.015, 1.5, M(0x333333)), 0, 0.75, 0)); const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.26, 0.3, 20, 1, true), M(0xfff3b0, {emissive: 0xffb060, emissiveIntensity: 0.9, side: THREE.DoubleSide})); sh.position.y = 1.55; fl2.add(sh); const l = new THREE.PointLight(0xffb070, 4, 6, 1.4); l.position.y = 1.45; fl2.add(l); fl2.position.set(-3.6, 0, 0.95); L.add(fl2); L.add(at(glowSprite(0xffb060, 1.1, 0.45), -3.6, 1.5, 0.95)); } }
+  // coffee table with mugs, magazines, a plant, a speaker playing music
+  { const tb = new THREE.Group(); tb.add(at(box(1.2, 0.05, 0.7, WOOD(1, 1)), 0, 0.42, 0)); for (const [x, z] of [[-0.55, -0.3], [0.55, -0.3], [-0.55, 0.3], [0.55, 0.3]]) tb.add(at(cyl(0.025, 0.025, 0.42, M(0x3a2a20)), x, 0.21, z));
+    tb.add(at(mugT(0xffd166), 0.35, 0.445, 0.15), at(mugT(0x8ecae6), -0.4, 0.445, -0.1)); tb.add(at(books(2), 0.1, 0.445, 0.18));
+    const spk = new THREE.Group(); spk.add(at(box(0.16, 0.22, 0.12, M(0x2b2d31)), 0, 0.11, 0)); for (const [yy, r] of [[0.15, 0.04], [0.06, 0.03]]) { const c = cyl(r, r, 0.01, M(0x555555), 14); c.rotation.x = Math.PI / 2; c.position.set(0, yy, 0.061); spk.add(c); } spk.add(at(sph(0.01, GLOW(0x59ff9a)), 0.06, 0.2, 0.061)); spk.position.set(-0.3, 0.445, 0.15); spk.rotation.y = 0.5; tb.add(spk); L.userData.spk = spk;
+    tb.position.set(-1.9, 0, 0.0); tb.rotation.y = Math.PI / 2; L.add(tb);
+    const p = alivePlant('succulent', 0.7, {set: 'L'}); p.position.set(-1.95, 0.445, -0.4); L.add(p); }
+  L.userData.notes = []; { const NT = canvasTex(64, 64, (x) => { x.fillStyle = '#fff'; x.font = 'bold 54px serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('♪', 32, 34); }); for (let i = 0; i < 6; i++) { const n = new THREE.Sprite(new THREE.SpriteMaterial({map: NT, color: pick([0xffd166, 0x59ff9a, 0xff8fab, 0x8ecae6]), transparent: true, depthWrite: false})); n.scale.set(0.12, 0.12, 1); L.add(n); L.userData.notes.push([n, i / 6]); } }
+  { const r = P.rug(rnd, 3.6, 2.6); r.position.set(0.2, 0, -0.2); L.add(r); }
+  // the dance floor: a ring of plants around the rug
+  HERO = alivePlant('bush', 1.35, {set: 'L', pot: 0xef476f, wake: 0.25}); HERO.position.set(0.55, 0, 0.35); L.add(HERO); HERO.userData.ph = 1.0;
+  const ring = [['tulip', 1.1], ['snake', 1.2], ['cactus', 1.1], ['fern', 1.1], ['sunflower', 1.3], ['bush', 1.0], ['tulip', 1.0], ['monstera', 1.1], ['cactus', 0.9], ['succulent', 1.2], ['sunflower', 1.1], ['fern', 0.9], ['bush', 1.2], ['tulip', 0.9]];
+  ring.forEach(([k, s], i) => { const a = i / ring.length * 6.28 + 0.3; const r = 1.25 + (i % 2) * 0.45; const p = alivePlant(k, s, {set: 'L', wake: 0.6 + (i % 5) * 0.25}); p.position.set(0.3 + Math.cos(a) * r * 1.1, 0, -0.6 + Math.sin(a) * r); if (Math.hypot(p.position.x - 0.55, p.position.z - 0.35) < 0.5) p.position.x += 0.6; L.add(p); });
+  // right wall: shelves full of potted plants + bookshelf + TV
+  { const bs = P.bookshelf(rnd, 1.4, 2.0); bs.position.set(3.8, 0, 1.4); bs.rotation.y = -Math.PI / 2; L.add(bs); }
+  for (const y of [1.2, 1.75]) { L.add(at(box(0.28, 0.04, 2.0, WOOD(1, 1)), 3.85, y, -1.6)); for (let i = 0; i < 4; i++) { const p = alivePlant(pick(['succulent', 'cactus', 'tulip', 'bush']), 0.5, {set: 'L'}); p.position.set(3.82, y + 0.02, -2.4 + i * 0.5); p.rotation.y = -Math.PI / 2; L.add(p); } }
+  { const tv = new THREE.Group(); tv.add(at(box(1.4, 0.45, 0.4, WOOD(1, 1, 0xffffff)), 0, 0.225, 0)); tv.add(at(box(1.2, 0.68, 0.05, M(0x111111, {roughness: 0.3})), 0, 0.85, 0)); const ts = sign('🌱 PLANT TV 🌱', 1.1, 0.6, '#0b3d2e', '#a8ffb0', 'bold 60px sans-serif', 64, 256, true); ts.position.set(0, 0.85, 0.03); tv.add(ts); tv.position.set(3.75, 0, -1.6); tv.rotation.y = -Math.PI / 2; L.add(tv); L.userData.tvs = ts; L.add(at(glowSprite(0x59ff9a, 1.3, 0.3), 3.65, 0.85, -1.6)); }
+  // the 14-days calendar (story detail)
+  { const cal = canvasTex(256, 300, (x, w, h) => { x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h); x.fillStyle = '#ef476f'; x.fillRect(0, 0, w, 56); x.fillStyle = '#fff'; x.font = 'bold 38px sans-serif'; x.textAlign = 'center'; x.fillText('DECEMBER', w / 2, 42);
+      x.font = '22px sans-serif'; for (let d = 0; d < 28; d++) { const cx = 22 + (d % 7) * 35, cy = 90 + Math.floor(d / 7) * 50; x.fillStyle = '#333'; x.fillText(String(d + 1), cx + 8, cy); if (d < 14) { x.strokeStyle = '#d62828'; x.lineWidth = 4; x.beginPath(); x.moveTo(cx - 6, cy - 22); x.lineTo(cx + 22, cy + 8); x.moveTo(cx + 22, cy - 22); x.lineTo(cx - 6, cy + 8); x.stroke(); } }
+      x.fillStyle = '#2a7ad6'; x.font = 'bold 26px sans-serif'; x.fillText('water plants?', w / 2, 290); });
+    const c = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.5), new THREE.MeshStandardMaterial({map: cal})); c.position.set(2.75, 1.6, -3.49); L.add(c); }
+  { const c = P.clock(rnd); c.userData.set(0, 10); c.position.set(-2.4, 2.1, -3.49); L.add(c); }
+  L.add(at(P.frame(rnd, 0.5, 0.4), -3.0, 1.6, -3.49), at(P.frame(rnd, 0.36, 0.46), -1.9, 1.5, -3.49));
+  { const f = P.frame(rnd, 0.8, 0.55); f.position.set(-3.94, 1.65, 0.0); f.rotation.y = Math.PI / 2; L.add(f); }
+  // disco ball made by the plants + party lights
+  { DISCO = new THREE.Group(); DISCO.add(at(cyl(0.004, 0.004, 0.5, M(0x222222), 3), 0, 0.25, 0)); const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(0.2, 2), M(0xe8e8f0, {metalness: 0.9, roughness: 0.15, flatShading: true, emissive: 0x404060})); DISCO.add(ball);
+    for (let i = 0; i < 6; i++) { const lf = new THREE.Mesh(heartGeo, leafMats[i % 6]); lf.scale.setScalar(0.12); lf.position.set(Math.cos(i) * 0.05, 0.18, Math.sin(i) * 0.05); lf.rotation.set(0.5, i, 0.4); DISCO.add(lf); }
+    DISCO.position.set(0.3, 2.35, -0.5); L.add(DISCO); L.add(at(glowSprite(0xffffff, 0.8, 0.25), 0.3, 2.35, -0.5));
+    for (const c of [0xff4fa0, 0x4fd8ff, 0xffd84f, 0x7dff6a]) { const l = new THREE.PointLight(c, 3.5, 6, 1.3); L.add(l); DISCO_L.push(l); } }
+  twinkleLights(L, new THREE.Vector3(-3.9, 2.75, -3.4), new THREE.Vector3(3.9, 2.75, -3.4), 44, 0.3);
+  twinkleLights(L, new THREE.Vector3(-3.9, 2.75, -3.4), new THREE.Vector3(-3.9, 2.75, 3.4), 40, 0.3);
+  twinkleLights(L, new THREE.Vector3(3.9, 2.75, -3.4), new THREE.Vector3(3.9, 2.75, 3.4), 40, 0.3);
+  twinkleLights(L, new THREE.Vector3(-3.5, 2.85, 2.6), new THREE.Vector3(3.5, 2.85, -2.8), 50, 0.55);
+  for (const [x, z] of [[-2.6, -1.8], [2.6, -2.4], [2.4, 1.2], [-1.0, 2.2], [1.4, 2.6]]) hangingPot(L, x, 2.9, z, 0.55, 5, pick(POTS));
+  // a dry watering can + an empty plant-food bag (story details)
+  { const wc = new THREE.Group(); wc.add(at(cyl(0.13, 0.11, 0.24, M(0x06d6a0, {metalness: 0.3, roughness: 0.4}), 14), 0, 0.12, 0)); const sp = cyl(0.015, 0.02, 0.32, M(0x06d6a0, {metalness: 0.3})); sp.rotation.z = -0.9; sp.position.set(0.19, 0.22, 0); wc.add(sp); const hd = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.012, 6, 12, Math.PI), M(0x06d6a0)); hd.position.y = 0.25; wc.add(hd); wc.position.set(2.0, 0, 1.9); wc.rotation.y = 0.8; L.add(wc);
+    const lb = sign('EMPTY', 0.14, 0.05, '#ffffff', '#d62828', 'bold 70px sans-serif', 70, 256); lb.position.set(2.0 + 0.1, 0.13, 1.9 + 0.1); lb.rotation.y = 0.8; L.add(lb); }
+  for (let i = 0; i < 14; i++) { const lf = new THREE.Mesh(heartGeo, M(0xc8a040, {side: THREE.DoubleSide})); lf.scale.setScalar(0.06); lf.rotation.x = -Math.PI / 2; lf.rotation.z = rnd() * 6; lf.position.set(-2 + rnd() * 4.5, 0.012, -2.5 + rnd() * 4.5); L.add(lf); }
+  spores(L, 260, new THREE.Vector3(0.2, 1.3, -0.4), new THREE.Vector3(7.5, 2.4, 6.5), 0xb8ffb0);
+  spores(L, 120, new THREE.Vector3(0.2, 1.0, -0.4), new THREE.Vector3(6, 1.6, 5), 0xffd0f0);
+}
+
+// =====================================================================
+// SET K — KITCHEN: the fern waters itself, the ivy dusts (x = 80)
+// =====================================================================
+const KX = 80; const K = new THREE.Group(); K.position.x = KX; scene.add(K);
+let IVY, FERN; const DROPS = [], PUFFS = [], SPLASH = [], CANDROPS = [];
+{ const tile = M(0xffffff, {map: texRep(checkTex('#fdf6e3', '#8ecae6'), 6, 6), roughness: 0.5});
+  const f1 = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), tile); f1.rotation.x = -Math.PI / 2; f1.position.set(0, 0, 0.8); K.add(f1);
+  const wm = M(0xffffff, {map: texRep(leafWall('#b8f0d8', '#d8fff0'), 4, 2)});
+  K.add(at(box(1.6, 2.7, 0.1, wm), -2.2, 1.35, -2.05), at(box(1.6, 2.7, 0.1, wm), 2.2, 1.35, -2.05), at(box(2.8, 0.95, 0.1, wm), 0, 0.475, -2.05), at(box(2.8, 0.75, 0.1, wm), 0, 2.32, -2.05));
+  K.add(at(box(0.1, 2.7, 6, wm), -3, 1.35, 0.9), at(box(0.1, 2.7, 6, wm), 3, 1.35, 0.9), at(box(6, 0.05, 6, M(0xfff8ee)), 0, 2.7, 0.9));
+  // window above the sink
+  const view = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 1.0), new THREE.MeshBasicMaterial({map: nightTex(420, 150, 0.2)})); view.position.set(0, 1.45, -2.15); K.add(view);
+  for (const [w, h, xx, yy] of [[2.9, 0.06, 0, 1.95], [2.9, 0.06, 0, 0.95], [0.06, 1.05, -1.4, 1.45], [0.06, 1.05, 1.4, 1.45], [0.04, 1.0, -0.47, 1.45], [0.04, 1.0, 0.47, 1.45]]) K.add(at(box(w, h, 0.06, M(0xffffff)), xx, yy, -2.0));
+  // herbs on the sill (with faces) singing
+  ['basil', 'mint', 'thyme', 'chili'].forEach((nm, i) => { const p = alivePlant(i === 3 ? 'tulip' : 'bush', 0.48, {set: 'K', pot: [0xffd166, 0xef476f, 0x118ab2, 0xffffff][i]}); p.position.set(-1.1 + i * 0.25 + (i > 1 ? 1.25 : 0), 0.96, -1.88); K.add(p); const tg = sign(nm, 0.11, 0.035, '#ffffff', '#333333', 'bold 60px sans-serif', 60, 256); tg.position.set(p.position.x, 1.0, -1.82); K.add(tg); });
+  // back counter
+  const cab = M(0xff9f80, {roughness: 0.6}), top = M(0xfdf6e3, {roughness: 0.35});
+  K.add(at(box(5.8, 0.88, 0.62, cab), 0, 0.44, -1.7), at(box(5.85, 0.05, 0.68, top), 0, 0.905, -1.68));
+  for (let i = 0; i < 9; i++) { K.add(at(box(0.6, 0.75, 0.01, M(0xff8a66)), -2.6 + i * 0.65, 0.45, -1.385)); K.add(at(box(0.1, 0.02, 0.02, M(0xd4af37, {metalness: 0.7})), -2.6 + i * 0.65, 0.75, -1.37)); }
+  // sink + faucet + water stream
+  K.add(at(box(0.75, 0.03, 0.48, M(0xb8c4cc, {metalness: 0.7, roughness: 0.25})), 0, 0.925, -1.68)); K.add(at(box(0.68, 0.02, 0.42, M(0x6a7680, {metalness: 0.6, roughness: 0.3})), 0, 0.93, -1.68));
+  K.add(at(cyl(0.025, 0.03, 0.34, M(0xd8d8e0, {metalness: 0.9, roughness: 0.2})), 0, 1.09, -1.95));
+  { const sp = cyl(0.02, 0.02, 0.24, M(0xd8d8e0, {metalness: 0.9, roughness: 0.2})); sp.rotation.x = Math.PI / 2; sp.position.set(0, 1.25, -1.84); K.add(sp); K.add(at(cyl(0.022, 0.018, 0.04, M(0xd8d8e0, {metalness: 0.9})), 0, 1.23, -1.72)); }
+  const lever = new THREE.Group(); lever.add(at(box(0.02, 0.02, 0.14, M(0xd8d8e0, {metalness: 0.9})), 0, 0, 0.07)); lever.position.set(0, 1.27, -1.97); K.add(lever); K.userData.lever = lever;
+  const stream = cyl(0.016, 0.02, 0.28, new THREE.MeshBasicMaterial({color: 0xd8f4ff, transparent: true, opacity: 0.8})); stream.position.set(0, 1.07, -1.72); K.add(stream); K.userData.stream = stream;
+  for (let i = 0; i < 10; i++) { const d = sph(0.012, GLOW(0xeaffff, 0.95), 6, 4); K.add(d); DROPS.push([d, i / 10]); }
+  K.add(at(glowSprite(0xbfe8ff, 0.4, 0.7), 0, 0.98, -1.72)); for (let i = 0; i < 8; i++) { const d = sph(0.01, GLOW(0xeaffff, 0.9), 6, 4); K.add(d); SPLASH.push([d, i / 8]); }
+  FERN = alivePlant('fern', 0.95, {set: 'K', pot: 0xffffff}); FERN.position.set(0, 0.92, -1.58); { const wc = new THREE.Group(); wc.add(at(cyl(0.07, 0.06, 0.12, M(0x06d6a0, {metalness: 0.3, roughness: 0.4}), 14), 0, 0, 0)); const sp = cyl(0.008, 0.012, 0.16, M(0x06d6a0, {metalness: 0.3})); sp.rotation.z = -1.0; sp.position.set(0.1, 0.04, 0); wc.add(sp); const hd = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.007, 6, 12, Math.PI), M(0x06d6a0)); hd.position.y = 0.06; wc.add(hd); wc.position.set(-0.22, 1.32, -1.5); K.add(wc); K.userData.can = wc; for (let i = 0; i < 10; i++) { const d = sph(0.009, GLOW(0x9fe8ff, 0.95), 6, 4); K.add(d); CANDROPS.push([d, i / 10]); } const vv = vineChain(6, 0.06, 1.2); vv.position.set(-0.08, 1.12, -1.55); vv.rotation.z = -2.5; K.add(vv); K.userData.canVine = vv; } K.add(FERN);
+  // dish rack, soap, sponge, cutting board, toaster, kettle, fruit bowl, jars
+  { const r = new THREE.Group(); for (let i = 0; i < 5; i++) { const pl = cyl(0.11, 0.11, 0.01, M(pick([0xffffff, 0x8ecae6, 0xffd166])), 18); pl.rotation.x = Math.PI / 2; pl.rotation.y = 0.1; pl.position.set(-0.1 + i * 0.05, 0.12, 0); r.add(pl); } r.add(at(box(0.32, 0.02, 0.24, M(0xbbbbbb, {metalness: 0.5})), 0, 0.01, 0)); r.position.set(-0.7, 0.93, -1.7); K.add(r); }
+  K.add(at(cyl(0.03, 0.035, 0.14, M(0xff4f9a, {roughness: 0.3}), 10), 0.48, 1.0, -1.85)); K.add(at(box(0.1, 0.035, 0.06, M(0xffe066)), 0.48, 0.945, -1.68));
+  { const kt = new THREE.Group(); kt.add(at(sph(0.11, M(0xef476f, {roughness: 0.3}), 14, 10), 0, 0.1, 0)); const s2 = cyl(0.018, 0.012, 0.12, M(0xef476f)); s2.rotation.z = 0.9; s2.position.set(-0.11, 0.13, 0); kt.add(s2); kt.position.set(1.3, 0.93, -1.7); K.add(kt); steam(K, 1.17, 1.12, -1.7, 3, 0.1); }
+  { const tst = box(0.26, 0.18, 0.15, M(0xd8d8e0, {metalness: 0.6, roughness: 0.3})); tst.position.set(1.85, 1.02, -1.75); K.add(tst); }
+  { const fb = new THREE.Group(); fb.add(at(cyl(0.17, 0.1, 0.08, M(0x9c6644)), 0, 0.04, 0)); for (const [c, x, z] of [[0xff4f6d, -0.05, 0], [0xffd23f, 0.06, 0.03], [0x8ac926, 0, -0.07], [0xff8c42, 0.05, -0.05], [0xb5179e, -0.06, 0.06]]) fb.add(at(sph(0.05, M(c, {roughness: 0.5})), x, 0.1, z)); fb.position.set(-1.4, 0.93, -1.6); K.add(fb); }
+  for (let i = 0; i < 5; i++) K.add(at(cyl(0.05, 0.05, 0.15, new THREE.MeshStandardMaterial({color: pick([0xffd6a5, 0xcaffbf, 0xffadad, 0xa0c4ff, 0xfdffb6]), transparent: true, opacity: 0.8})), -2.6 + i * 0.14, 1.0, -1.85));
+  { const cb = box(0.4, 0.02, 0.28, WOOD(1, 1)); cb.position.set(-2.0, 0.94, -1.55); cb.rotation.y = 0.2; K.add(cb); for (let i = 0; i < 4; i++) K.add(at(cyl(0.025, 0.025, 0.012, M(0xff6b6b), 10), -2.05 + i * 0.05, 0.955, -1.55)); }
+  // open shelf on the right with jars: the ivy dusting
+  K.add(at(box(2.2, 0.04, 0.3, WOOD(1, 1)), 1.55, 2.02, -1.85)); K.add(at(box(2.2, 0.04, 0.3, WOOD(1, 1)), 1.55, 1.62, -1.85));
+  for (let i = 0; i < 7; i++) { const j = new THREE.Group(); const hh = 0.12 + rnd() * 0.1; j.add(at(cyl(0.05, 0.05, hh, new THREE.MeshStandardMaterial({color: pick([0xffd6a5, 0xcaffbf, 0xffadad, 0xa0c4ff]), transparent: true, opacity: 0.85, roughness: 0.2}), 12), 0, hh / 2, 0)); j.add(at(cyl(0.052, 0.052, 0.025, M(pick([0xef476f, 0xffd166, 0x118ab2])), 12), 0, hh + 0.012, 0)); j.position.set(1.15 + i * 0.15, 2.04, -1.88); K.add(j); }
+  for (let i = 0; i < 4; i++) { const m = mugT(pick([0xffd166, 0x8ecae6, 0xffadad, 0x06d6a0])); m.position.set(1.3 + i * 0.2, 1.64, -1.85); K.add(m); }
+  IVY = alivePlant('bush', 0.55, {set: 'K', pot: 0xbdb2ff, dance: 0}); IVY.position.set(0.6, 1.64, -1.85); IVY.rotation.y = 0.2; K.add(IVY);
+  { const v = vineChain(11, 0.075, 1.5); v.position.set(0.68, 1.75, -1.8); v.rotation.order = 'XYZ'; K.add(v); K.userData.ivy = v;
+    const du = new THREE.Group(); du.add(at(cyl(0.008, 0.008, 0.16, M(0x8b5e3c), 5), 0, -0.08, 0)); for (let i = 0; i < 9; i++) { const f = sph(0.05, M(pick([0xff8fab, 0xffc2d1, 0xff5c8a]), {roughness: 1, emissive: 0x402030}), 8, 6); f.scale.set(1, 1.6, 1); f.position.set((rnd() - 0.5) * 0.06, -0.18 - rnd() * 0.06, (rnd() - 0.5) * 0.06); du.add(f); } v.userData.tip.add(du); K.userData.duster = du; }
+  for (let i = 0; i < 14; i++) { const pf = new THREE.Sprite(new THREE.SpriteMaterial({map: SOFT, color: 0xfff0d8, transparent: true, opacity: 0.5, depthWrite: false})); pf.scale.set(0.06, 0.06, 1); K.add(pf); PUFFS.push([pf, i / 14]); }
+  // fridge on the left wall with notes
+  { const fr = new THREE.Group(); fr.add(at(box(0.8, 1.9, 0.7, M(0xf2f6fa, {roughness: 0.35})), 0, 0.95, 0)); fr.add(at(box(0.8, 0.01, 0.71, M(0xc8d0d8)), 0, 1.3, 0)); fr.add(at(box(0.04, 0.4, 0.04, M(0xbbbbbb, {metalness: 0.6})), -0.3, 1.0, 0.37));
+    for (const [x, y, c, tx] of [[0.0, 1.6, '#fff07a', 'WATER\nTHE\nPLANTS!!'], [0.18, 1.05, '#ffa7c4', 'feed\ncat'], [-0.15, 0.7, '#9be7ff', 'vacation\n2 weeks ✈']]) { const n = sign(tx, 0.2, 0.2, c, '#333333', 'bold 44px sans-serif', 48, 256); n.position.set(x, y, 0.352); n.rotation.z = (rnd() - 0.5) * 0.3; fr.add(n); }
+    for (let i = 0; i < 6; i++) fr.add(at(sph(0.022, M(pick([0xff4f6d, 0x4cc9f0, 0x8ac926, 0xffd23f])), 8, 6), -0.3 + rnd() * 0.6, 0.5 + rnd() * 1.2, 0.36));
+    fr.position.set(-2.55, 0, 0.3); fr.rotation.y = Math.PI / 2; K.add(fr); }
+  { const c = P.clock(rnd); c.userData.set(0, 14); c.position.set(-2.2, 2.25, -1.99); K.add(c); }
+  { const p = alivePlant('monstera', 1.4, {set: 'K'}); p.position.set(2.5, 0, -0.9); K.add(p); }
+  { const p = alivePlant('snake', 1.3, {set: 'K'}); p.position.set(-2.5, 0, -1.1); K.add(p); }
+  for (const [x, c] of [[-0.9, 0xffd166], [0.9, 0x06d6a0]]) { const g = new THREE.Group(); g.add(at(cyl(0.006, 0.006, 0.3, M(0x222222), 4), 0, -0.15, 0)); const sh = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.17, 16, 1, true), M(c, {side: THREE.DoubleSide, emissive: c, emissiveIntensity: 0.3})); sh.position.y = -0.35; g.add(sh); g.add(at(sph(0.05, GLOW(0xfff0c0), 10, 8), 0, -0.42, 0)); const l = new THREE.PointLight(0xffd8a0, 2.2, 5, 1.4); l.position.y = -0.5; g.add(l); g.add(at(glowSprite(0xffc070, 0.7, 0.45), 0, -0.44, 0)); g.position.set(x, 2.7, 0.2); K.add(g); }
+  K.add(at(box(2.0, 0.02, 0.03, GLOW(0xfff2cc)), 1.55, 1.98, -1.75));
+  twinkleLights(K, new THREE.Vector3(-1.4, 2.0, -1.98), new THREE.Vector3(1.4, 2.0, -1.98), 26, 0.12);
+  hangingPot(K, -1.7, 2.7, -1.3, 0.5, 5, 0xffadad);
+  spores(K, 110, new THREE.Vector3(0, 1.4, -0.8), new THREE.Vector3(5, 2, 3), 0xb8ffb0);
+  K.add(at(glowSprite(0x8ecae6, 0.3, 0.4), 0.6, 1.9, -1.8));
+}
+scene.traverse(o => { if (o.isPoints && o.material.map !== DOT) { o.material.map = DOT; o.material.size *= 1.7; o.material.transparent = true; o.material.needsUpdate = true; } });
+
+// ======================================================================
+// TIMELINE
+// ======================================================================
+let S = [0, 3.5, 7.2, 10.93, 14.93, 20.0, 23.0, 28.13], TT = 34.3, SH = [];
+const l = (x, y, z) => [x + LX, y, z], kk = (x, y, z) => [x + KX, y, z], b = (x, y, z) => [x + BX, y, z];
+function setTimeline() {
+  SH = [
+    // s0: nose to nose with a sleeping plant -> it wakes up; pull back, the whole room wakes
+    {set: 'L', k: [[0, l(0.58, 0.36, 1.0), l(0.55, 0.3, 0.35)], [1.4, l(0.62, 0.5, 1.3), l(0.52, 0.38, 0.3)], [S[1], l(1.1, 1.35, 2.5), l(0.0, 0.55, -0.9)]]},
+    // s1: in bed at midnight, looking at the room... then something taps your right shoulder
+    {set: 'B', k: [[S[1], b(-0.05, 0.92, -0.5), b(0.3, 0.95, 2.6)], [S[1] + 1.4, b(-0.05, 0.92, -0.5), b(0.0, 1.0, 2.6)], [S[1] + 2.3, b(-0.05, 0.9, -0.45), b(-0.75, 1.35, -0.3)], [S[2], b(-0.08, 0.9, -0.45), b(-0.75, 1.3, -0.35)]]},
+    // s2: the tiny cactus on the nightstand waves
+    {set: 'B', k: [[S[2], b(-0.15, 0.92, -0.5), b(-1.0, 0.85, -0.65)], [S[3], b(-0.4, 0.88, -0.55), b(-1.05, 0.8, -0.78)]]},
+    // s3: walk into the living room: everybody is dancing
+    {set: 'L', walk: true, k: [[S[3], l(2.9, 1.6, 3.2), l(0.2, 0.6, -1.0)], [S[3] + 2.0, l(2.3, 1.55, 2.3), l(-0.2, 0.6, -1.2)], [S[4], l(1.7, 1.5, 1.7), l(-0.6, 0.6, -1.4)]]},
+    // s4: kitchen: the fern under the tap, then the ivy dusting the shelf
+    {set: 'K', k: [[S[4], kk(-0.05, 1.35, -0.75), kk(0, 1.0, -1.72)], [S[4] + 2.0, kk(0.05, 1.32, -0.95), kk(0, 1.02, -1.75)], [S[4] + 3.0, kk(0.55, 1.85, -0.6), kk(1.1, 1.68, -1.85)], [S[5], kk(0.65, 1.86, -0.75), kk(1.15, 1.68, -1.85)]]},
+    // s5: your cat on the sofa, not impressed
+    {set: 'L', k: [[S[5], l(-1.6, 1.15, 0.55), l(-3.2, 0.78, -0.4)], [S[6], l(-1.95, 1.05, 0.25), l(-3.25, 0.82, -0.45)]]},
+    // s6: the big monstera leans in... with a note
+    {set: 'L', k: [[S[6], l(0.6, 1.45, 0.4), l(-0.9, 1.3, -2.6)], [S[6] + 2.5, l(0.3, 1.45, -0.4), l(-0.8, 1.3, -2.4)], [S[7], l(0.1, 1.42, -0.8), l(-0.5, 1.35, -1.9)]]},
+    // s7: reading the note... then every plant stares at you
+    {set: 'L', k: [[S[7], l(0.1, 1.42, -0.8), l(-0.5, 1.35, -1.9)], [S[7] + 2.6, l(0.15, 1.42, -0.95), l(-0.45, 1.32, -1.75)], [S[7] + 4.0, l(0.6, 1.5, 0.3), l(-0.6, 0.9, -1.8)], [TT + 0.2, l(0.8, 1.55, 0.8), l(-0.5, 0.9, -1.6)]]},
+  ];
+}
+function cr(p0, p1, p2, p3, u) { const u2 = u * u, u3 = u2 * u; return 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u2 + (-p0 + 3 * p1 - 3 * p2 + p3) * u3); }
+function evalShot(K2, t) {
+  let i = 0; while (i < K2.length - 2 && t > K2[i + 1][0]) i++;
+  const u = Math.min(1, Math.max(0, (t - K2[i][0]) / (K2[i + 1][0] - K2[i][0])));
+  const g = (j, idx) => K2[Math.max(0, Math.min(K2.length - 1, j))][idx];
+  const p = [0, 1, 2].map(a => cr(g(i - 1, 1)[a], g(i, 1)[a], g(i + 1, 1)[a], g(i + 2, 1)[a], u));
+  const us = sm(u); const q = [0, 1, 2].map(a => K2[i][2][a] + (K2[i + 1][2][a] - K2[i][2][a]) * us);
+  return [p, q];
+}
+setTimeline();
+window.setup = (starts, total) => { S = starts; TT = total; setTimeline(); return true; };
+const PAL = {
+  B: {bg: 0x14204a, fog: 0x1c2a5a, fd: 0.03, hc: 0xb8c4ff, hg: 0x5a4a70, hi: 1.55, sc: 0xb8c8ff, si: 0.6, sd: [1, 0.7, 0.3], ex: 1.3},
+  L: {bg: 0x2a1838, fog: 0x3a2048, fd: 0.018, hc: 0xffe8f0, hg: 0x7a5a70, hi: 1.45, sc: 0xffe8d0, si: 0.65, sd: [0.3, 1, 0.6], ex: 1.18},
+  K: {bg: 0x1a2838, fog: 0x203040, fd: 0.02, hc: 0xfff6e8, hg: 0x7a8a80, hi: 1.5, sc: 0xfff0d8, si: 0.6, sd: [0.2, 1, 0.8], ex: 1.15},
+};
+const tmpV = new THREE.Vector3(), tmpQ = new THREE.Vector3();
+const wrapA = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+ALIVE.forEach(p => p.userData.ry0 = p.rotation.y);
+function animPlant(p, t, mode, camL) {
+  const U = p.userData, s = U.s, ph = U.ph;
+  const wake = sm((t - U.wake) / 0.35);
+  const dz = (mode === 'dance' ? U.dance : 0.15) * wake, bpm = 4.4;
+  const beat = Math.abs(Math.sin(t * bpm * 0.5 * Math.PI / 2 * 1.0 + ph * 0.2));
+  U.body.position.y = 0.045 * s * dz * Math.abs(Math.sin(t * 5.5 + ph));
+  U.body.rotation.z = 0.14 * dz * Math.sin(t * 2.75 + ph);
+  U.body.rotation.x = 0.06 * dz * Math.sin(t * 2.2 + ph * 2);
+  U.body.scale.set(1 + 0.04 * dz * Math.sin(t * 11 + ph), 1 - 0.05 * dz * Math.sin(t * 11 + ph), 1 + 0.04 * dz * Math.sin(t * 11 + ph));
+  U.crown.rotation.z = (0.22 * dz + 0.03) * Math.sin(t * 2.75 + ph + 0.8);
+  U.crown.rotation.x = 0.04 * Math.sin(t * 1.3 + ph);
+  if (U.wake > -1) { const k3 = sm((t - U.wake) / 0.4); U.crown.scale.set(lerp(0.55, 1, k3) * (1 + 0.12 * Math.sin(Math.min(1, Math.max(0, t - U.wake)) * 9) * (1 - k3 * 0.5)), lerp(0.55, 1, k3), lerp(0.55, 1, k3)); }
+  // eyes: open on wake, blink every few seconds
+  const bl = ((t + ph) % 3.4) < 0.12 ? 0.12 : 1;
+  const pop = U.wake > -1 ? 1 + 0.35 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - U.wake) / 0.5))) : 1; U.eyes.forEach(e => { e.scale.set(pop, lerp(0.08, 1, wake) * bl * pop, 1); e.userData.pupil.position.x = 0.006 * s * Math.sin(t * 1.5 + ph); });
+  if (U.mouth) U.mouth.scale.y = mode === 'dance' ? 1 + 0.6 * Math.abs(Math.sin(t * 5.5 + ph)) * wake : 1;
+  U.parts.forEach((q, i) => {
+    if (q.type === 'arm') { const w = mode === 'wave' ? 1 : (mode === 'dance' ? 0.6 : 0.15); q.g.rotation.z = q.sd * (0.15 + 0.5 * w * (0.5 + 0.5 * Math.sin(t * 8 + q.sd))); q.up.rotation.z = -q.sd * (0.35 * w) * Math.sin(t * 9 + q.sd * 1.3); }
+    if (q.type === 'stem') { q.g.rotation.x = q.base + 0.06 * Math.sin(t * 1.7 + i) + 0.1 * dz * Math.sin(t * 2.75 + i); }
+    if (q.type === 'frond') { q.g.rotation.x = 0.5 + 0.12 * Math.sin(t * 2 + i) + 0.15 * dz * Math.sin(t * 5.5 + i); }
+    if (q.type === 'sway') { q.g.rotation.z = q.bz + 0.12 * dz * Math.sin(t * 5.5 + i); }
+    if (q.type === 'head') { q.g.rotation.y = 0.4 * Math.sin(t * 1.4 + ph); q.g.rotation.z = 0.3 * dz * Math.sin(t * 5.5); }
+  });
+  // look at the camera (turn on the pot)
+  if (camL) { const wp = p.position; const yaw = Math.atan2(camL.x - wp.x, camL.z - wp.z); const par = p.parent.rotation.y || 0;
+    p.rotation.y = U.ry0 + wrapA(yaw - par - U.ry0) * camL.k; }
+  else p.rotation.y = U.ry0;
+}
+window.renderAt = (t) => {
+  let si = 0; while (si < SH.length - 1 && t >= SH[si + 1].k[0][0]) si++;
+  const shot = SH[si]; let [cp, q] = evalShot(shot.k, t); const set = shot.set; const pal = PAL[set];
+  B.visible = set === 'B'; L.visible = set === 'L'; K.visible = set === 'K';
+  TWINKLE.forEach(([m, ph]) => { const v = 0.55 + 0.45 * Math.sin(t * 3 + ph); m.scale.setScalar(0.7 + 0.5 * v); });
+  STEAM.forEach(([sp, x, y, z, ph, s, o]) => { const u = (t * 0.45 + ph) % 1; sp.position.set(x + Math.sin(t * 2 + ph * 9) * 0.03 * u * 3, y + u * s * 3, z); sp.scale.setScalar(s * (0.6 + u * 1.2)); sp.material.opacity = o * Math.sin(u * Math.PI); });
+  SPORES.forEach(d => P.drift(d, t, 0.09));
+  HANG.forEach(([v, ph]) => v.userData.segs.forEach((sg, i) => { sg.rotation.z = 0.06 * Math.sin(t * 1.6 + ph + i * 0.4); sg.rotation.x = 0.05 * Math.sin(t * 1.2 + ph + i * 0.3); }));
+  // plants
+  const camW = new THREE.Vector3(...cp);
+  ALIVE.forEach(p => { if (p.userData.set !== set) return; let mode = 'still', look = null;
+    if (set === 'L') { mode = 'dance'; if (si === 0) { mode = t > 1.2 ? 'dance' : 'still'; } }
+    if (set === 'K') mode = 'dance';
+    if (set === 'B') mode = 'still';
+    if (p === CACTUS && si === 2) mode = 'wave';
+    if (p === CACTUS && si === 1) mode = 'still';
+    if (set === 'L' && si === 7) { const k2 = sm((t - S[7] - 2.4 - ((p.userData.ph * 0.37) % 1) * 0.8) / 0.5); if (k2 > 0) { mode = k2 > 0.5 ? 'still' : 'dance'; const wp = p.parent === L ? p.position : null; look = {x: cp[0] - LX, z: cp[2], k: k2}; } }
+    if (set === 'L' && si === 0 && p === HERO) look = {x: cp[0] - LX, z: cp[2], k: sm((t - 0.4) / 0.6)};
+    if (set === 'B' && si >= 1 && p === CACTUS) look = {x: cp[0] - BX, z: cp[2], k: 1};
+    animPlant(p, t, mode, look); });
+  if (set === 'B') { P.drift(B.userData.dust, t, 0.08);
+    // the vine reaching for your shoulder and tapping
+    const reach = sm((t - S[1] - 0.6) / 1.3); const tap = Math.max(0, Math.sin((t - S[1] - 1.6) * 9)) * sm((t - S[1] - 1.6) / 0.2) * (1 - sm((t - S[2] - 0.8) / 0.6));
+    const segs = VINE_TAP.userData.segs;
+    VINE_TAP.rotation.z = 0.05 * Math.sin(t); VINE_TAP.rotation.x = lerp(-0.1, -0.75, reach);
+    segs.forEach((sg, i) => { const u = i / segs.length; sg.rotation.z = 0.04 * Math.sin(t * 1.5 + i * 0.5) + reach * (u > 0.55 ? 0.12 : 0.0); sg.rotation.x = 0.05 * Math.sin(t * 1.2 + i * 0.4) - (u > 0.6 ? reach * 0.12 + tap * 0.25 : 0); });
+    const hf = B.userData.hang.userData.face; hf.eyes.forEach(e => e.scale.y = ((t % 3) < 0.12) ? 0.1 : 1);
+  }
+  if (set === 'L') {
+    DISCO.rotation.y = t * 0.8; DISCO_L.forEach((lt, i) => { const a = t * 0.9 + i * 1.57; lt.position.set(0.3 + Math.cos(a) * 2.2, 1.9, -0.5 + Math.sin(a) * 1.8); lt.intensity = 3.2 + 1.2 * Math.sin(t * 4 + i); });
+    L.userData.notes.forEach(([n, ph]) => { const u = (t * 0.45 + ph) % 1; n.position.set(-1.8 + Math.sin(u * 6 + ph * 7) * 0.2, 0.7 + u * 1.0, 0.25 + Math.cos(u * 5 + ph) * 0.1); n.material.opacity = Math.sin(u * Math.PI) * (si === 7 ? 1 - sm((t - S[7] - 2.2) / 0.4) : 1); });
+    L.userData.spk.scale.setScalar(1 + 0.04 * Math.abs(Math.sin(t * 5.5)));
+    // the monstera leans in with the note
+    const lean = si === 6 ? sm((t - S[6] - 0.5) / 3.0) : (si === 7 ? 1 : 0);
+    const MU = MONSTERA.userData; MU.crown.rotation.x += lean * 0.42; MU.body.rotation.x += lean * 0.05;
+    // the note at the front leaf tip, brought close to you
+    { const front = MU.parts[3].lf; const lp = front.getWorldPosition(tmpV); L.worldToLocal(lp);
+      const target = new THREE.Vector3(cp[0] - LX, cp[1], cp[2]).add(new THREE.Vector3(q[0] - cp[0], q[1] - cp[1], q[2] - cp[2]).normalize().multiplyScalar(0.42));
+      const kN = si === 7 ? sm((t - S[7] + 0.4) / 1.4) * (1 - 0.6 * sm((t - S[7] - 3.6) / 0.8)) : (si === 6 ? 0.15 * sm((t - S[6] - 3) / 2) : 0);
+      const base = new THREE.Vector3(-0.45, 1.35, -1.75);
+      const hold = lp.clone().lerp(base, si >= 6 ? sm((t - S[6] - 1.0) / 2.5) : 0);
+      NOTE.position.copy(hold.lerp(target, kN)); NOTE.position.y += 0.008 * Math.sin(t * 2.3);
+      NOTE.lookAt(cp[0], cp[1], cp[2]); NOTE.rotateZ(0.08 * Math.sin(t * 1.3)); NOTE.visible = si >= 6;
+      const pa = NOTE.userData.mesh.geometry.attributes.position; if (!NOTE.userData.base) NOTE.userData.base = Float32Array.from(pa.array); const bs = NOTE.userData.base; for (let j = 0; j < pa.count; j++) pa.setZ(j, 0.006 * Math.sin(bs[j * 3] * 30 + t * 3)); pa.needsUpdate = true; }
+    if (si >= 6) { MU.eyes.forEach(e => { e.scale.y = si === 7 && t > S[7] + 0.8 ? 0.55 : e.scale.y; }); }
+    // the cat: unimpressed, tail flicking, slow head turn to you
+    { const U = MYCAT.userData; const camLocal = new THREE.Vector3(cp[0] - LX, cp[1], cp[2]); const wp = MYCAT.position;
+      const yaw = wrapA(Math.atan2(camLocal.x - wp.x, camLocal.z - wp.z) - MYCAT.rotation.y), pitch = -Math.atan2(camLocal.y - wp.y - 0.5, Math.hypot(camLocal.x - wp.x, camLocal.z - wp.z));
+      const kc = si === 5 ? sm((t - S[5] - 0.9) / 0.6) : (si === 7 ? sm((t - S[7] - 3.0) / 0.6) : 0);
+      U.head.rotation.y = lerp(0.9 + 0.1 * Math.sin(t * 0.8), Math.max(-1.4, Math.min(1.4, yaw)), kc); U.head.rotation.x = lerp(0.1, pitch, kc); U.head.rotation.z = si === 5 ? 0.18 * sm((t - S[5] - 1.8) / 0.4) : 0;
+      U.tail.forEach((sg, i) => { sg.rotation.x = 0.25 + 0.04 * i; sg.rotation.z = (0.18 + 0.12 * i / 5) * Math.sin(t * 3.2 - i * 0.6); }); }
+    L.userData.tvs.material.opacity = 0.85 + 0.15 * Math.sin(t * 13);
+  }
+  if (set === 'K') {
+    { const cn = K.userData.can; const tilt = 0.55 + 0.15 * Math.sin(t * 2.2); cn.rotation.z = -tilt; cn.position.y = 1.32 + 0.02 * Math.sin(t * 2.2);
+      const spx = cn.position.x + Math.cos(-tilt) * 0.17 - Math.sin(-tilt) * 0.08, spy = cn.position.y + Math.sin(-tilt) * 0.17 + Math.cos(-tilt) * 0.08;
+      CANDROPS.forEach(([d, ph]) => { const u = (t * 1.6 + ph) % 1; d.position.set(spx + 0.02 * u + Math.sin(ph * 20) * 0.01, spy - u * 0.3, -1.5 + Math.cos(ph * 9) * 0.015); });
+      K.userData.canVine.userData.segs.forEach((sg, i) => sg.rotation.z = 0.08 * Math.sin(t * 2.2 + i * 0.3)); }
+    const lev = K.userData.lever; lev.rotation.x = -0.35 - 0.1 * Math.sin(t * 2);
+    DROPS.forEach(([d, ph]) => { const u = (t * 1.8 + ph) % 1; d.position.set(Math.sin(ph * 20) * 0.01, 1.2 - u * 0.32, -1.72 + Math.cos(ph * 13) * 0.006); });
+    K.userData.stream.scale.x = 1 + 0.15 * Math.sin(t * 20); SPLASH.forEach(([d, ph]) => { const u = (t * 2.2 + ph) % 1; const a = ph * 6.28; d.position.set(Math.cos(a) * 0.12 * u, 0.93 + 0.12 * Math.sin(u * Math.PI), -1.72 + Math.sin(a) * 0.1 * u); d.visible = u < 0.9; });
+    // a frond reaching up to the lever
+    const fr = FERN.userData.parts[2]; if (fr) { fr.g.rotation.x = -0.25 + 0.08 * Math.sin(t * 3); }
+    // the ivy sweeping the shelf with its feather duster
+    const iv = K.userData.ivy; const sw = Math.sin(t * 3.0);
+    iv.rotation.z = Math.PI / 2 + 0.05; iv.rotation.x = 0;
+    iv.userData.segs.forEach((sg, i) => { sg.rotation.z = (i > 0 ? -0.06 - 0.06 * sw : 0) + 0.02 * Math.sin(t * 2 + i); sg.rotation.x = 0.02 * Math.sin(t * 3 + i); });
+    K.userData.duster.rotation.z = 0.4 + 0.5 * Math.sin(t * 6); K.userData.duster.rotation.x = 0.3 * Math.sin(t * 5);
+    const tipW = K.userData.duster.getWorldPosition(tmpV); K.worldToLocal(tipW);
+    PUFFS.forEach(([pf, ph]) => { const u = (t * 0.7 + ph) % 1; pf.position.set(tipW.x + Math.sin(ph * 30) * 0.15 * u, 1.66 + u * 0.25, -1.82 + Math.cos(ph * 17) * 0.1 * u); pf.scale.setScalar(0.05 + u * 0.14); pf.material.opacity = 0.8 * Math.sin(u * Math.PI); });
+  }
+  scene.background.setHex(pal.bg); scene.fog.color.setHex(pal.fog); scene.fog.density = pal.fd; hemi.color.setHex(pal.hc); hemi.groundColor.setHex(pal.hg); hemi.intensity = pal.hi; sun.color.setHex(pal.sc); sun.intensity = pal.si;
+  if (set === 'L' && si === 7) hemi.intensity = pal.hi * (1 - 0.25 * sm((t - S[7] - 2.4) / 0.6));
+  camera.position.set(...cp); if (shot.walk) camera.position.y += 0.03 * Math.abs(Math.sin(t * 5.4));
+  camera.position.x += 0.005 * Math.sin(t * 1.3); camera.position.y += 0.004 * Math.sin(t * 1.7);
+  if (si === 1) { const tp = Math.max(0, Math.sin((t - S[1] - 1.6) * 9)) * sm((t - S[1] - 1.6) / 0.2) * (1 - sm((t - S[1] - 2.4) / 0.3)); camera.position.y -= 0.006 * tp; }
+  if (si === 1) { B.updateMatrixWorld(true); const tw = VINE_TAP.userData.tip.getWorldPosition(new THREE.Vector3()); const kq = sm((t - S[1] - 1.1) / 0.9) * 0.15; q = [lerp(q[0], tw.x, kq), lerp(q[1], tw.y, kq), lerp(q[2], tw.z, kq)]; }
+  camera.up.set(0, 1, 0); camera.lookAt(q[0], q[1], q[2]);
+  if (shot.walk) camera.rotateZ(0.008 * Math.sin(t * 2.7));
+  let fov = 64; if (si === 0) fov = lerp(52, 66, sm(t / S[1])); if (si === 2) fov = lerp(60, 50, sm((t - S[2]) / (S[3] - S[2]))); if (si === 5) fov = lerp(60, 52, sm((t - S[5]) / (S[6] - S[5]))); if (si === 7) fov = lerp(58, 64, sm((t - S[7] - 3.5) / 2.0));
+  camera.fov = fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  const sd = new THREE.Vector3(...pal.sd).normalize();
+  sun.position.copy(camera.position).addScaledVector(sd, 20); sun.target.position.copy(camera.position); sun.target.updateMatrixWorld();
+  renderer.toneMappingExposure = pal.ex;
+  renderer.render(scene, camera);
+  return renderer.domElement.toDataURL('image/jpeg', 0.92);
+};
+window.__dbg = {scene, camera, THREE};
+window.ready = true;
+</script>
+</body></html>
