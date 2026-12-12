@@ -14,7 +14,9 @@ If `.github/pause_until` exists and contains a date (YYYY-MM-DD) that is today o
 - Relatable sci-fi "What if…" premise (see `topics.md`). Each step escalates; twist or emotional beat at the end; CTA question for comments.
 - Overlay (see `compose.py`): serif title big for the hook, then small at the top; ONE ticking number with a spaced label (ALTITUDE, DAY, DEPTH, SECONDS LEFT, YEAR…); short italic serif captions sentence by sentence.
 - Sound: calm lo-fi music (keys + soft kick, ducked under voice), soft SFX that match the action. **Keep the cat meow** (`meow()` in `audio.py`) — a cat appears in the story when it fits.
-- Voice (Amir's choice, 2026-12-01 — always use it): **voice E** = Kokoro `am_echo` speed 1.1 + FX (pitch x1.08, compressor, treble), synthesised clause by clause with real pauses at commas (0.22 s), full stops (0.42 s) and "..." (0.6 s). Use `template/tts_voiceE.py` as tts.py. Write scripts with plenty of commas and full stops so the intonation breathes.
+- Voice (Amir, 2026-12-12 — replaces voice E, which glitched and viewers could not understand it): **ElevenLabs** via the ElevenLabs connector, voice **Alex – YouTube Narrator & Storyteller** (`voice_id` `sCu4YJz4SIkvqnpzbD70`), model `eleven_v4`, `generations_count` 1, one call per scene, all on one flow (`creative_create_flow` first). Poll `creative_get_flow_run_status`, download each `media[0].url` to `audio_el/<id>.mp3`, then run `template/tts_elevenlabs.py` as tts.py. Never retry a generation call (it charges again). Write natural sentences (no forced commas — ElevenLabs phrases well on its own). Voice E (Kokoro) is NO LONGER used.
+  - **Check first, before generating anything**: `curl -s -o /dev/null -w "%{http_code}" https://elevenlabsusercontent.com/` must not fail with a proxy 403, and the ElevenLabs tools must be loaded (ToolSearch "elevenlabs"). If either fails: produce and publish NOTHING this run, and notify Amir in French that ElevenLabs is not reachable (domain `elevenlabsusercontent.com` to allow under Settings > Capabilities, or connector to reconnect). Never fall back to voice E.
+  - Credits: check `account_get_usage` before generating; a Short costs ~1 credit per character (~400). If remaining credits are too low, stop and notify Amir (subscription link from `account_get_usage`).
 - Music: Amir adds trending sounds himself inside TikTok / YouTube Shorts (licensed there). Never download or embed copyrighted songs. Deliver TWO files per video: `<slug>.mp4` (calm original music bed + voice + SFX) and `<slug>_SANS_MUSIQUE.mp4` (voice + SFX only; see `template/audio_nomusic_example.py`). Publish the full version; commit both.
 
 ## Detail rules (Amir, 2026-11-29) — "lots of things to look at"
@@ -28,7 +30,7 @@ Not realism — visual richness. Every shot must be full of objects and small mo
 ## Theme rotation (avoid looking mass-produced)
 Never two videos in a row from the same theme group, and vary palette, time of day, counter type and opening location. Groups: HOME (everyday life twisted), SPACE, NATURE/WEATHER, OCEAN, CITY/FUTURE, TIME, SIZE/BODY, ANIMALS. `topics.md` is already ordered to rotate — take the first unchecked line. When the list runs low, add new topics yourself following the rotation.
 
-## Setup in a fresh session
+## Setup in a fresh session (the Kokoro download below is no longer needed: voice = ElevenLabs)
 ```bash
 git clone --depth 1 https://github.com/amirios/whatif-shorts /home/claude/whatif-shorts
 mkdir -p /home/claude/tts && cd /home/claude/tts
