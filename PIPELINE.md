@@ -1,7 +1,7 @@
 # What If Shorts — production pipeline
 
 Channel: YouTube @whatifthathappeneddd (Windsor connector `youtube`, account `131810`).
-One run = one new Short. 3 runs per day (11:13, 16:13, 21:13 Casablanca).
+One run = one new Short. **1 run per day (11:13 Casablanca) = 1 video per day** (Amir, 2026-12-12).
 **Publishing pace (Amir, 2026-12-01): max 2-3 videos per day, ONE upload per run, never several at once** (8 Shorts made public within 2 minutes got 0 views).
 
 ## Pause (check FIRST, before any setup)
@@ -16,7 +16,9 @@ If `.github/pause_until` exists and contains a date (YYYY-MM-DD) that is today o
 - Sound: calm lo-fi music (keys + soft kick, ducked under voice), soft SFX that match the action. **Keep the cat meow** (`meow()` in `audio.py`) — a cat appears in the story when it fits.
 - Voice (Amir, 2026-12-12 — replaces voice E, which glitched and viewers could not understand it): **ElevenLabs** via the ElevenLabs connector, voice **Alex – YouTube Narrator & Storyteller** (`voice_id` `sCu4YJz4SIkvqnpzbD70`), model `eleven_v4`, `generations_count` 1, one call per scene, all on one flow (`creative_create_flow` first). Poll `creative_get_flow_run_status`, download each `media[0].url` to `audio_el/<id>.mp3`, then run `template/tts_elevenlabs.py` as tts.py. Never retry a generation call (it charges again). Write natural sentences (no forced commas — ElevenLabs phrases well on its own). Voice E (Kokoro) is NO LONGER used.
   - **Check first, before generating anything**: `curl -s -o /dev/null -w "%{http_code}" https://elevenlabsusercontent.com/` must not fail with a proxy 403, and the ElevenLabs tools must be loaded (ToolSearch "elevenlabs"). If either fails: produce and publish NOTHING this run, and notify Amir in French that ElevenLabs is not reachable (domain `elevenlabsusercontent.com` to allow under Settings > Capabilities, or connector to reconnect). Never fall back to voice E.
-  - Credits: check `account_get_usage` before generating; a Short costs ~1 credit per character (~400). If remaining credits are too low, stop and notify Amir (subscription link from `account_get_usage`).
+  - Credits (Amir, 2026-12-12: "tell me when I have no more credits"): call `account_get_usage` before generating; remaining = character_limit - character_count. A Short costs ~1 credit per character of script (~400; estimate with `estimate_only`).
+    - If remaining < the cost of this video: produce and publish NOTHING, notify Amir in French: "Plus de crédits ElevenLabs (X restants, reset le <date of next_character_count_reset_unix>)" + the subscription_url.
+    - Otherwise make the video, and AFTER it, if remaining credits are below ~1200 (about 3 videos), add one line to the final notification: "Crédits ElevenLabs bas : X restants (≈N vidéos), reset le <date>".
 - Music: Amir adds trending sounds himself inside TikTok / YouTube Shorts (licensed there). Never download or embed copyrighted songs. Deliver TWO files per video: `<slug>.mp4` (calm original music bed + voice + SFX) and `<slug>_SANS_MUSIQUE.mp4` (voice + SFX only; see `template/audio_nomusic_example.py`). Publish the full version; commit both.
 
 ## Detail rules (Amir, 2026-11-29) — "lots of things to look at"
