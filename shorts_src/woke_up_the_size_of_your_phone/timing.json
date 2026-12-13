@@ -1,0 +1,146 @@
+[
+ {
+  "id": "s0",
+  "parts": [
+   [
+    "n",
+    "What if you woke up the size of your phone?"
+   ]
+  ],
+  "dur": 2.4124583333333334,
+  "timed": [
+   {
+    "who": "n",
+    "text": "What if you woke up the size of your phone?",
+    "start": 0.05,
+    "dur": 2.1124583333333335
+   }
+  ]
+ },
+ {
+  "id": "s1",
+  "parts": [
+   [
+    "n",
+    "Your alarm rings. You sit up... and your pillow is a mountain."
+   ]
+  ],
+  "dur": 4.760125,
+  "timed": [
+   {
+    "who": "n",
+    "text": "Your alarm rings. You sit up... and your pillow is a mountain.",
+    "start": 0.15,
+    "dur": 4.360125
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "parts": [
+   [
+    "n",
+    "You slide down the blanket. The floor is a whole new world."
+   ]
+  ],
+  "dur": 4.212791666666667,
+  "timed": [
+   {
+    "who": "n",
+    "text": "You slide down the blanket. The floor is a whole new world.",
+    "start": 0.15,
+    "dur": 3.8127916666666666
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "parts": [
+   [
+    "n",
+    "Your cat sees you. To her, you are the best toy ever."
+   ]
+  ],
+  "dur": 4.340833333333333,
+  "timed": [
+   {
+    "who": "n",
+    "text": "Your cat sees you. To her, you are the best toy ever.",
+    "start": 0.15,
+    "dur": 3.9408333333333334
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "parts": [
+   [
+    "n",
+    "You jump into a toy car and race under the bed, past a coin as big as a wheel."
+   ]
+  ],
+  "dur": 5.135291666666666,
+  "timed": [
+   {
+    "who": "n",
+    "text": "You jump into a toy car and race under the bed, past a coin as big as a wheel.",
+    "start": 0.15,
+    "dur": 4.735291666666667
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "parts": [
+   [
+    "n",
+    "You climb the desk. Your phone is glowing, as tall as a door."
+   ]
+  ],
+  "dur": 4.408708333333333,
+  "timed": [
+   {
+    "who": "n",
+    "text": "You climb the desk. Your phone is glowing, as tall as a door.",
+    "start": 0.15,
+    "dur": 4.008708333333334
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "parts": [
+   [
+    "n",
+    "You call your mom for help. She picks up... standing on her own phone."
+   ]
+  ],
+  "dur": 4.775916666666666,
+  "timed": [
+   {
+    "who": "n",
+    "text": "You call your mom for help. She picks up... standing on her own phone.",
+    "start": 0.15,
+    "dur": 4.375916666666667
+   }
+  ]
+ },
+ {
+  "id": "s7",
+  "parts": [
+   [
+    "n",
+    "Everyone woke up tiny. Everyone except the cats. What would you do first?"
+   ]
+  ],
+  "dur": 6.0,
+  "timed": [
+   {
+    "who": "n",
+    "text": "Everyone woke up tiny. Everyone except the cats. What would you do first?",
+    "start": 0.15,
+    "dur": 4.9245
+   }
+  ]
+ }
+]
