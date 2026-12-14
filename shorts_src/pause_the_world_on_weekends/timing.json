@@ -1,0 +1,146 @@
+[
+ {
+  "id": "s0",
+  "parts": [
+   [
+    "n",
+    "What if you could pause the world, but only on weekends?"
+   ]
+  ],
+  "dur": 3.2972916666666667,
+  "timed": [
+   {
+    "who": "n",
+    "text": "What if you could pause the world, but only on weekends?",
+    "start": 0.05,
+    "dur": 3.0972916666666666
+   }
+  ]
+ },
+ {
+  "id": "s1",
+  "parts": [
+   [
+    "n",
+    "Saturday, nine a.m. You snap your fingers, and everything stops."
+   ]
+  ],
+  "dur": 4.373166666666667,
+  "timed": [
+   {
+    "who": "n",
+    "text": "Saturday, nine a.m. You snap your fingers, and everything stops.",
+    "start": 0.1,
+    "dur": 4.123166666666667
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "parts": [
+   [
+    "n",
+    "Your coffee hangs in the air. Outside, the birds freeze mid-flight."
+   ]
+  ],
+  "dur": 4.4205,
+  "timed": [
+   {
+    "who": "n",
+    "text": "Your coffee hangs in the air. Outside, the birds freeze mid-flight.",
+    "start": 0.1,
+    "dur": 4.1705
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "parts": [
+   [
+    "n",
+    "You walk down a silent street, between frozen cars and floating balloons."
+   ]
+  ],
+  "dur": 4.526041666666667,
+  "timed": [
+   {
+    "who": "n",
+    "text": "You walk down a silent street, between frozen cars and floating balloons.",
+    "start": 0.1,
+    "dur": 4.276041666666667
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "parts": [
+   [
+    "n",
+    "Free ice cream. An empty fair, all to yourself. The whole city is your playground."
+   ]
+  ],
+  "dur": 5.31025,
+  "timed": [
+   {
+    "who": "n",
+    "text": "Free ice cream. An empty fair, all to yourself. The whole city is your playground.",
+    "start": 0.1,
+    "dur": 5.06025
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "parts": [
+   [
+    "n",
+    "Sunday, eleven fifty-nine. One last minute of frozen time."
+   ]
+  ],
+  "dur": 4.364916666666667,
+  "timed": [
+   {
+    "who": "n",
+    "text": "Sunday, eleven fifty-nine. One last minute of frozen time.",
+    "start": 0.1,
+    "dur": 4.114916666666667
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "parts": [
+   [
+    "n",
+    "Then you notice your cat. She's still moving. And she just winked at you."
+   ]
+  ],
+  "dur": 4.355916666666666,
+  "timed": [
+   {
+    "who": "n",
+    "text": "Then you notice your cat. She's still moving. And she just winked at you.",
+    "start": 0.1,
+    "dur": 4.105916666666666
+   }
+  ]
+ },
+ {
+  "id": "s7",
+  "parts": [
+   [
+    "n",
+    "So who's been pausing the world on weekdays? Would you share your power with her?"
+   ]
+  ],
+  "dur": 5.0,
+  "timed": [
+   {
+    "who": "n",
+    "text": "So who's been pausing the world on weekdays? Would you share your power with her?",
+    "start": 0.1,
+    "dur": 4.091166666666667
+   }
+  ]
+ }
+]

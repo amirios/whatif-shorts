@@ -47,7 +47,7 @@
 - [x] [HOME] What if your house plants came alive at night? (2026-12-11, ready, Windsor upload refused: daily limit 1/day reached — to post manually)
 - [x] [NATURE] What if it rained upwards for one day? (2026-12-12, https://www.youtube.com/watch?v=ZWZ6KTQSLOI)
 - [x] [SIZE] What if you woke up the size of your phone? (2026-12-13, https://www.youtube.com/watch?v=8JqIxZq18g0)
-- [ ] [TIME] What if you could pause the world, but only on weekends?
+- [x] [TIME] What if you could pause the world, but only on weekends? (2026-12-14, publishing by routine)
 - [ ] [CITY/FUTURE] What if your bus could fly?
 - [ ] [OCEAN] What if you found a door at the bottom of the sea?
 - [ ] [ANIMALS] What if penguins moved into your neighborhood?
