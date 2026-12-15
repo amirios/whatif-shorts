@@ -1,5 +1,6 @@
 # Topics (first person, relatable sci-fi). Ordered to rotate themes — take the first unchecked line.
 # Mark "[x] … NOT published yet" when rendered, add the YouTube link once published.
+# [DRAMA] = follow DRAMA MODE in PIPELINE.md (tension, dramatic score). About 2 DRAMA for 1 "wonder" topic (Amir, 2026-12-15).
 
 - [x] What if you woke up tonight… and could fly? (2026-11-29, https://www.youtube.com/watch?v=G-j97bCWhTI)
 - [x] What if gravity turned off for 60 seconds? (2026-11-29, https://www.youtube.com/watch?v=lbB1KTavJYw)
@@ -49,10 +50,20 @@
 - [x] [SIZE] What if you woke up the size of your phone? (2026-12-13, https://www.youtube.com/watch?v=8JqIxZq18g0)
 - [x] [TIME] What if you could pause the world, but only on weekends? (2026-12-14, https://www.youtube.com/watch?v=OjFIgb3KAqI)
 - [x] [CITY/FUTURE] What if your bus could fly? (2026-12-15, https://www.youtube.com/watch?v=7W5iJyD-k2g)
+- [ ] [DRAMA] [AIR] What if your helicopter went out of control?
+- [ ] [DRAMA] [ROAD] What if your car's brakes stopped working?
 - [ ] [OCEAN] What if you found a door at the bottom of the sea?
+- [ ] [DRAMA] [CITY] What if your elevator cable snapped on the 80th floor?
+- [ ] [DRAMA] [SPACE] What if your safety line broke in space?
 - [ ] [ANIMALS] What if penguins moved into your neighborhood?
-- [ ] [SPACE] What if your elevator went all the way to space?
+- [ ] [DRAMA] [OCEAN] What if your submarine started leaking?
+- [ ] [DRAMA] [NATURE] What if a tornado came straight for your house?
+- [ ] [TIME] What if you got a text from yourself, ten years from now?
+- [ ] [DRAMA] [CITY/FUTURE] What if your self-driving car refused to stop?
+- [ ] [DRAMA] [HOME] What if you heard someone else in your empty house?
 - [ ] [HOME] What if your fridge opened onto another world?
+- [ ] [DRAMA] [ROAD] What if your train had no driver?
+- [ ] [DRAMA] [NATURE] What if the ice cracked under your feet?
+- [ ] [SPACE] What if your elevator went all the way to space?
 - [ ] [NATURE] What if the wind could carry you to school?
 - [ ] [SIZE] What if you lived inside a vending machine?
-- [ ] [TIME] What if you got a text from yourself, ten years from now?
