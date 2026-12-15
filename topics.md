@@ -48,6 +48,11 @@
 - [x] [NATURE] What if it rained upwards for one day? (2026-12-12, https://www.youtube.com/watch?v=ZWZ6KTQSLOI)
 - [x] [SIZE] What if you woke up the size of your phone? (2026-12-13, https://www.youtube.com/watch?v=8JqIxZq18g0)
 - [x] [TIME] What if you could pause the world, but only on weekends? (2026-12-14, https://www.youtube.com/watch?v=OjFIgb3KAqI)
-- [ ] [CITY/FUTURE] What if your bus could fly?
+- [x] [CITY/FUTURE] What if your bus could fly? (2026-12-15, publishing by routine)
 - [ ] [OCEAN] What if you found a door at the bottom of the sea?
 - [ ] [ANIMALS] What if penguins moved into your neighborhood?
+- [ ] [SPACE] What if your elevator went all the way to space?
+- [ ] [HOME] What if your fridge opened onto another world?
+- [ ] [NATURE] What if the wind could carry you to school?
+- [ ] [SIZE] What if you lived inside a vending machine?
+- [ ] [TIME] What if you got a text from yourself, ten years from now?

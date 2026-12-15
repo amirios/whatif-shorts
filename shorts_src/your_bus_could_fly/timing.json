@@ -1,0 +1,146 @@
+[
+ {
+  "id": "s0",
+  "parts": [
+   [
+    "n",
+    "What if your bus could fly?"
+   ]
+  ],
+  "dur": 2.2,
+  "timed": [
+   {
+    "who": "n",
+    "text": "What if your bus could fly?",
+    "start": 0.05,
+    "dur": 1.5445416666666667
+   }
+  ]
+ },
+ {
+  "id": "s1",
+  "parts": [
+   [
+    "n",
+    "Monday morning. Traffic isn't moving. Then the driver flips a switch you've never seen before."
+   ]
+  ],
+  "dur": 5.42175,
+  "timed": [
+   {
+    "who": "n",
+    "text": "Monday morning. Traffic isn't moving. Then the driver flips a switch you've never seen before.",
+    "start": 0.1,
+    "dur": 5.17175
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "parts": [
+   [
+    "n",
+    "The wheels fold in, and the whole street drops away beneath you."
+   ]
+  ],
+  "dur": 3.69075,
+  "timed": [
+   {
+    "who": "n",
+    "text": "The wheels fold in, and the whole street drops away beneath you.",
+    "start": 0.1,
+    "dur": 3.44075
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "parts": [
+   [
+    "n",
+    "You glide over the rooftops. A pigeon hitches a ride on the mirror."
+   ]
+  ],
+  "dur": 3.9584166666666665,
+  "timed": [
+   {
+    "who": "n",
+    "text": "You glide over the rooftops. A pigeon hitches a ride on the mirror.",
+    "start": 0.1,
+    "dur": 3.7084166666666665
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "parts": [
+   [
+    "n",
+    "Next stop, the fortieth floor. People just step on, coffee in hand."
+   ]
+  ],
+  "dur": 4.1803333333333335,
+  "timed": [
+   {
+    "who": "n",
+    "text": "Next stop, the fortieth floor. People just step on, coffee in hand.",
+    "start": 0.1,
+    "dur": 3.9303333333333335
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "parts": [
+   [
+    "n",
+    "But the bus keeps climbing. Through the clouds. All the way to the stars."
+   ]
+  ],
+  "dur": 4.742708333333334,
+  "timed": [
+   {
+    "who": "n",
+    "text": "But the bus keeps climbing. Through the clouds. All the way to the stars.",
+    "start": 0.1,
+    "dur": 4.492708333333334
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "parts": [
+   [
+    "n",
+    "You press the stop button. The driver turns around. It's you, forty years older."
+   ]
+  ],
+  "dur": 4.845791666666667,
+  "timed": [
+   {
+    "who": "n",
+    "text": "You press the stop button. The driver turns around. It's you, forty years older.",
+    "start": 0.1,
+    "dur": 4.595791666666667
+   }
+  ]
+ },
+ {
+  "id": "s7",
+  "parts": [
+   [
+    "n",
+    "He smiles. \"We always miss this stop.\" So, would you get off, or stay on the bus?"
+   ]
+  ],
+  "dur": 5.9,
+  "timed": [
+   {
+    "who": "n",
+    "text": "He smiles. \"We always miss this stop.\" So, would you get off, or stay on the bus?",
+    "start": 0.1,
+    "dur": 5.05175
+   }
+  ]
+ }
+]
