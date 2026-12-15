@@ -1,0 +1,136 @@
+[
+ {
+  "id": "s0",
+  "parts": [
+   [
+    "n",
+    "What if your helicopter went out of control?"
+   ]
+  ],
+  "dur": 2.1593333333333335,
+  "cues": [
+   0.099
+  ]
+ },
+ {
+  "id": "s1",
+  "parts": [
+   [
+    "n",
+    "One red light. Your tail rotor is dead. And the pilot just let go of the controls."
+   ]
+  ],
+  "dur": 4.75725,
+  "cues": [
+   0.257,
+   1.24,
+   2.749
+  ]
+ },
+ {
+  "id": "s2",
+  "parts": [
+   [
+    "n",
+    "You start to spin. Faster. Rain. Towers. Sky."
+   ]
+  ],
+  "dur": 3.5906666666666665,
+  "cues": [
+   0.107,
+   1.107,
+   1.84,
+   2.44,
+   3.04
+  ]
+ },
+ {
+  "id": "s3",
+  "parts": [
+   [
+    "n",
+    "You grab the stick. A skyscraper misses you by inches!"
+   ]
+  ],
+  "dur": 3.3073333333333332,
+  "cues": [
+   0.12,
+   1.103
+  ]
+ },
+ {
+  "id": "s4",
+  "parts": [
+   [
+    "n",
+    "Only one thing can stop the spin. You have to kill the engine."
+   ]
+  ],
+  "dur": 3.8513333333333333,
+  "cues": [
+   0.126,
+   2.093
+  ]
+ },
+ {
+  "id": "s5",
+  "parts": [
+   [
+    "n",
+    "Silence. Now you're falling. Eight hundred feet. Four hundred. One rooftop."
+   ]
+  ],
+  "dur": 5.633875,
+  "cues": [
+   0.5,
+   1.567,
+   2.833,
+   3.967,
+   4.9
+  ]
+ },
+ {
+  "id": "s6",
+  "parts": [
+   [
+    "n",
+    "Wait for it... Pull!"
+   ]
+  ],
+  "dur": 2.8146666666666667,
+  "cues": [
+   0.205,
+   1.836
+  ]
+ },
+ {
+  "id": "s7",
+  "parts": [
+   [
+    "n",
+    "You're alive. You turn to the pilot. His seat is empty."
+   ]
+  ],
+  "dur": 4.890791666666667,
+  "cues": [
+   0.99,
+   2.254,
+   3.657
+  ]
+ },
+ {
+  "id": "s8",
+  "parts": [
+   [
+    "n",
+    "Then, the radio. \"Your pilot never took off.\" So who was flying with you?"
+   ]
+  ],
+  "dur": 6.413708333333333,
+  "cues": [
+   0.225,
+   1.971,
+   3.789
+  ]
+ }
+]

@@ -50,7 +50,7 @@
 - [x] [SIZE] What if you woke up the size of your phone? (2026-12-13, https://www.youtube.com/watch?v=8JqIxZq18g0)
 - [x] [TIME] What if you could pause the world, but only on weekends? (2026-12-14, https://www.youtube.com/watch?v=OjFIgb3KAqI)
 - [x] [CITY/FUTURE] What if your bus could fly? (2026-12-15, https://www.youtube.com/watch?v=7W5iJyD-k2g)
-- [ ] [DRAMA] [AIR] What if your helicopter went out of control?
+- [x] [DRAMA] [AIR] What if your helicopter went out of control? (2026-12-16, READY, see videos/READY.json — publishing by routine)
 - [ ] [DRAMA] [ROAD] What if your car's brakes stopped working?
 - [ ] [OCEAN] What if you found a door at the bottom of the sea?
 - [ ] [DRAMA] [CITY] What if your elevator cable snapped on the 80th floor?
