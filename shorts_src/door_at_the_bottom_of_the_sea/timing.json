@@ -1,0 +1,152 @@
+[
+ {
+  "id": "s0",
+  "parts": [
+   [
+    "n",
+    "What if you found a door at the bottom of the sea?"
+   ]
+  ],
+  "cues": [
+   0.03
+  ],
+  "ends": [
+   2.35
+  ],
+  "dur": 2.47025
+ },
+ {
+  "id": "s1",
+  "parts": [
+   [
+    "n",
+    "Six hundred meters down. Just a door, with the porch light on."
+   ]
+  ],
+  "cues": [
+   0.05,
+   1.446
+  ],
+  "ends": [
+   1.286,
+   3.337
+  ],
+  "dur": 3.5871666666666666
+ },
+ {
+  "id": "s2",
+  "parts": [
+   [
+    "n",
+    "You knock three times. And something knocks back."
+   ]
+  ],
+  "cues": [
+   0.05,
+   2.026
+  ],
+  "ends": [
+   1.306,
+   3.331
+  ],
+  "dur": 4.380541666666667
+ },
+ {
+  "id": "s3",
+  "parts": [
+   [
+    "n",
+    "You turn the handle. The water doesn't rush in. It just stops, like glass."
+   ]
+  ],
+  "cues": [
+   0.05,
+   1.23,
+   2.618
+  ],
+  "ends": [
+   0.93,
+   2.518,
+   4.337
+  ],
+  "dur": 4.537458333333333
+ },
+ {
+  "id": "s4",
+  "parts": [
+   [
+    "n",
+    "Inside, a warm hallway. And a cat, waiting like you're late for dinner."
+   ]
+  ],
+  "cues": [
+   0.08,
+   1.924
+  ],
+  "ends": [
+   1.824,
+   3.936
+  ],
+  "dur": 4.335791666666666
+ },
+ {
+  "id": "s5",
+  "parts": [
+   [
+    "n",
+    "Every window looks out on a different sea. One is frozen. One is glowing. One is full of stars."
+   ]
+  ],
+  "cues": [
+   0.05,
+   2.252,
+   3.195,
+   4.415
+  ],
+  "ends": [
+   2.132,
+   3.075,
+   4.295,
+   5.819
+  ],
+  "dur": 6.068833333333333
+ },
+ {
+  "id": "s6",
+  "parts": [
+   [
+    "n",
+    "You open the last door. It's your own bedroom."
+   ]
+  ],
+  "cues": [
+   0.05,
+   1.639
+  ],
+  "ends": [
+   1.239,
+   2.749
+  ],
+  "dur": 3.098625
+ },
+ {
+  "id": "s7",
+  "parts": [
+   [
+    "n",
+    "It closes behind you. Then you hear it. So, would you open it, or knock back?"
+   ]
+  ],
+  "cues": [
+   0.1,
+   1.62,
+   3.749
+  ],
+  "ends": [
+   1.37,
+   2.499,
+   5.904
+  ],
+  "dur": 6.503875
+ }
+]
