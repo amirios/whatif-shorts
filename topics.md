@@ -53,7 +53,7 @@
 - [x] [DRAMA] [AIR] What if your helicopter went out of control? (2026-12-16, https://www.youtube.com/watch?v=J7_Z_p5mc7o)
 - [x] [DRAMA] [ROAD] What if your car's brakes stopped working? (2026-12-17, https://www.youtube.com/watch?v=mnqMWKmZgc0)
 - [x] [OCEAN] What if you found a door at the bottom of the sea? (2026-12-18, https://www.youtube.com/watch?v=7Tu6bFMA5MM)
-- [x] [DRAMA] [CITY] What if your elevator cable snapped on the 80th floor? (2026-12-19, publishing by routine)
+- [x] [DRAMA] [CITY] What if your elevator cable snapped on the 80th floor? (2026-12-19, https://www.youtube.com/watch?v=6KKTNrgfpDE)
 - [ ] [DRAMA] [SPACE] What if your safety line broke in space?
 - [ ] [ANIMALS] What if penguins moved into your neighborhood?
 - [ ] [DRAMA] [OCEAN] What if your submarine started leaking?
