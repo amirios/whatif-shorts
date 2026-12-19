@@ -1,0 +1,155 @@
+[
+ {
+  "id": "s0",
+  "parts": [
+   [
+    "n",
+    "What if your elevator cable snapped on the 80th floor?"
+   ]
+  ],
+  "dur": 2.816666666666667,
+  "cues": [
+   0.07
+  ]
+ },
+ {
+  "id": "s1",
+  "parts": [
+   [
+    "n",
+    "One bang. The lights go red. And your feet leave the floor."
+   ]
+  ],
+  "dur": 3.6125416666666665,
+  "cues": [
+   0.15,
+   1.176,
+   2.204
+  ]
+ },
+ {
+  "id": "s2",
+  "parts": [
+   [
+    "n",
+    "You're falling. Seventy. Sixty. Fifty. You hit every button. Nothing."
+   ]
+  ],
+  "dur": 4.697791666666666,
+  "cues": [
+   0.07,
+   0.859,
+   1.504,
+   2.172,
+   2.812,
+   4.063
+  ]
+ },
+ {
+  "id": "s3",
+  "parts": [
+   [
+    "n",
+    "Then the emergency brake bites! Sparks. Smoke. Forty. Thirty. Twenty."
+   ]
+  ],
+  "dur": 4.695166666666666,
+  "cues": [
+   0.07,
+   1.637,
+   2.27,
+   2.926,
+   3.501,
+   4.109
+  ]
+ },
+ {
+  "id": "s4",
+  "parts": [
+   [
+    "n",
+    "You stop. Stuck between twelve and fourteen."
+   ]
+  ],
+  "dur": 3.022375,
+  "cues": [
+   0.17,
+   1.026
+  ]
+ },
+ {
+  "id": "s5",
+  "parts": [
+   [
+    "n",
+    "The doors crack open. There's a gap. Just big enough for you."
+   ]
+  ],
+  "dur": 3.429125,
+  "cues": [
+   0.09,
+   1.402,
+   2.243
+  ]
+ },
+ {
+  "id": "s6",
+  "parts": [
+   [
+    "n",
+    "But the brake is slipping. Climb out? Or stay inside?"
+   ]
+  ],
+  "dur": 2.835375,
+  "cues": [
+   0.07,
+   1.213,
+   1.935
+  ]
+ },
+ {
+  "id": "s7",
+  "parts": [
+   [
+    "n",
+    "You go for the gap!"
+   ]
+  ],
+  "dur": 3.3436666666666666,
+  "cues": [
+   0.06
+  ]
+ },
+ {
+  "id": "s8",
+  "parts": [
+   [
+    "n",
+    "You made it. Then you remember the buttons. Twelve. Fourteen."
+   ]
+  ],
+  "dur": 4.2235,
+  "cues": [
+   0.51,
+   1.446,
+   3.011,
+   3.619
+  ]
+ },
+ {
+  "id": "s9",
+  "parts": [
+   [
+    "n",
+    "There is no thirteenth floor. So who just turned on the lights? Do you call out? Or hide?"
+   ]
+  ],
+  "dur": 5.8977916666666665,
+  "cues": [
+   0.13,
+   1.909,
+   3.793,
+   4.802
+  ]
+ }
+]
