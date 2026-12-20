@@ -1,0 +1,149 @@
+[
+ {
+  "id": "s0",
+  "parts": [
+   [
+    "n",
+    "What if your safety line broke in space?"
+   ]
+  ],
+  "dur": 2.089916666666667,
+  "cues": [
+   0.07
+  ]
+ },
+ {
+  "id": "s1",
+  "parts": [
+   [
+    "n",
+    "One snap. No sound. You just start to drift."
+   ]
+  ],
+  "dur": 3.1799166666666667,
+  "cues": [
+   0.13,
+   1.132,
+   1.992
+  ]
+ },
+ {
+  "id": "s2",
+  "parts": [
+   [
+    "n",
+    "You kick. You reach. But there's no air to swim in."
+   ]
+  ],
+  "dur": 3.2749166666666665,
+  "cues": [
+   0.08,
+   0.996,
+   1.878
+  ]
+ },
+ {
+  "id": "s3",
+  "parts": [
+   [
+    "n",
+    "Ten meters. Twenty. Your jetpack coughs, and dies!"
+   ]
+  ],
+  "dur": 3.3059583333333333,
+  "cues": [
+   0.07,
+   0.889,
+   1.479
+  ]
+ },
+ {
+  "id": "s4",
+  "parts": [
+   [
+    "n",
+    "Fifty meters. Then the sun goes down."
+   ]
+  ],
+  "dur": 3.3154583333333334,
+  "cues": [
+   0.11,
+   1.445
+  ]
+ },
+ {
+  "id": "s5",
+  "parts": [
+   [
+    "n",
+    "You have one thing left. Your toolbox. Throw it away, and it pushes you back."
+   ]
+  ],
+  "dur": 4.2508333333333335,
+  "cues": [
+   0.11,
+   1.408,
+   2.386
+  ]
+ },
+ {
+  "id": "s6",
+  "parts": [
+   [
+    "n",
+    "One throw. Miss, and you drift forever. Throw it? Or wait for help?"
+   ]
+  ],
+  "dur": 3.8299166666666666,
+  "cues": [
+   0.08,
+   0.876,
+   2.45,
+   3.04
+  ]
+ },
+ {
+  "id": "s7",
+  "parts": [
+   [
+    "n",
+    "You throw!"
+   ]
+  ],
+  "dur": 3.3160416666666666,
+  "cues": [
+   0.08
+  ]
+ },
+ {
+  "id": "s8",
+  "parts": [
+   [
+    "n",
+    "You made it. Then you look at your line. It didn't snap. It was cut."
+   ]
+  ],
+  "dur": 4.579833333333333,
+  "cues": [
+   0.37,
+   1.411,
+   2.704,
+   3.794
+  ]
+ },
+ {
+  "id": "s9",
+  "parts": [
+   [
+    "n",
+    "There are only two of you up here. So do you knock? Or stay out?"
+   ]
+  ],
+  "dur": 4.881166666666667,
+  "cues": [
+   0.13,
+   2.436,
+   3.611
+  ]
+ }
+]
