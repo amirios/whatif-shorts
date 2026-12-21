@@ -55,7 +55,7 @@
 - [x] [OCEAN] What if you found a door at the bottom of the sea? (2026-12-18, https://www.youtube.com/watch?v=7Tu6bFMA5MM)
 - [x] [DRAMA] [CITY] What if your elevator cable snapped on the 80th floor? (2026-12-19, https://www.youtube.com/watch?v=6KKTNrgfpDE)
 - [x] [DRAMA] [SPACE] What if your safety line broke in space? (2026-12-20, https://www.youtube.com/watch?v=O4jnRI6ZRHs)
-- [ ] [ANIMALS] What if penguins moved into your neighborhood?
+- [x] [ANIMALS] What if penguins moved into your neighborhood? (2026-12-21, publishing by routine)
 - [ ] [DRAMA] [OCEAN] What if your submarine started leaking?
 - [ ] [DRAMA] [NATURE] What if a tornado came straight for your house?
 - [ ] [TIME] What if you got a text from yourself, ten years from now?
