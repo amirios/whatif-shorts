@@ -56,7 +56,7 @@
 - [x] [DRAMA] [CITY] What if your elevator cable snapped on the 80th floor? (2026-12-19, https://www.youtube.com/watch?v=6KKTNrgfpDE)
 - [x] [DRAMA] [SPACE] What if your safety line broke in space? (2026-12-20, https://www.youtube.com/watch?v=O4jnRI6ZRHs)
 - [x] [ANIMALS] What if penguins moved into your neighborhood? (2026-12-21, https://www.youtube.com/watch?v=n40tra3P5Ao)
-- [ ] [DRAMA] [OCEAN] What if your submarine started leaking?
+- [x] [DRAMA] [OCEAN] What if your submarine started leaking? (2026-12-22, publishing by routine)
 - [ ] [DRAMA] [NATURE] What if a tornado came straight for your house?
 - [ ] [TIME] What if you got a text from yourself, ten years from now?
 - [ ] [DRAMA] [CITY/FUTURE] What if your self-driving car refused to stop?

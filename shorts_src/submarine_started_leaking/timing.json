@@ -1,0 +1,149 @@
+[
+ {
+  "id": "s0",
+  "parts": [
+   [
+    "n",
+    "What if your submarine started leaking?"
+   ]
+  ],
+  "dur": 2.18175,
+  "cues": [
+   0.07
+  ]
+ },
+ {
+  "id": "s1",
+  "parts": [
+   [
+    "n",
+    "Three hundred meters down. A tiny hiss. Then a cold drop on your neck."
+   ]
+  ],
+  "dur": 4.435666666666667,
+  "cues": [
+   0.11,
+   1.597,
+   2.657
+  ]
+ },
+ {
+  "id": "s2",
+  "parts": [
+   [
+    "n",
+    "You jam a rag in the crack. The water cuts right through."
+   ]
+  ],
+  "dur": 2.8859166666666667,
+  "cues": [
+   0.08,
+   1.588
+  ]
+ },
+ {
+  "id": "s3",
+  "parts": [
+   [
+    "n",
+    "The lights flicker. Water at your ankles. The motor dies."
+   ]
+  ],
+  "dur": 3.0087916666666668,
+  "cues": [
+   0.08,
+   1.051,
+   2.159
+  ]
+ },
+ {
+  "id": "s4",
+  "parts": [
+   [
+    "n",
+    "You start sinking. Four hundred. Four fifty."
+   ]
+  ],
+  "dur": 3.031125,
+  "cues": [
+   0.08,
+   1.347,
+   2.173
+  ]
+ },
+ {
+  "id": "s5",
+  "parts": [
+   [
+    "n",
+    "One lever left. Blow the ballast and shoot up blind. Or wait for rescue."
+   ]
+  ],
+  "dur": 3.9714583333333335,
+  "cues": [
+   0.09,
+   1.045,
+   2.913
+  ]
+ },
+ {
+  "id": "s6",
+  "parts": [
+   [
+    "n",
+    "The hull groans. Pull it? Or wait?"
+   ]
+  ],
+  "dur": 3.0356666666666667,
+  "cues": [
+   0.08,
+   1.619,
+   2.325
+  ]
+ },
+ {
+  "id": "s7",
+  "parts": [
+   [
+    "n",
+    "You pull it!"
+   ]
+  ],
+  "dur": 3.3802083333333335,
+  "cues": [
+   0.08
+  ]
+ },
+ {
+  "id": "s8",
+  "parts": [
+   [
+    "n",
+    "Sunlight. You made it. Then you see the hole. Not a crack. A tooth."
+   ]
+  ],
+  "dur": 5.335791666666666,
+  "cues": [
+   0.37,
+   1.3,
+   2.322,
+   3.738,
+   4.699
+  ]
+ },
+ {
+  "id": "s9",
+  "parts": [
+   [
+    "n",
+    "And the sonar says it's coming up. Swim? Or stay inside?"
+   ]
+  ],
+  "dur": 4.523791666666667,
+  "cues": [
+   0.11,
+   2.306,
+   3.133
+  ]
+ }
+]
