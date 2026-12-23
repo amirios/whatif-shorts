@@ -57,7 +57,7 @@
 - [x] [DRAMA] [SPACE] What if your safety line broke in space? (2026-12-20, https://www.youtube.com/watch?v=O4jnRI6ZRHs)
 - [x] [ANIMALS] What if penguins moved into your neighborhood? (2026-12-21, https://www.youtube.com/watch?v=n40tra3P5Ao)
 - [x] [DRAMA] [OCEAN] What if your submarine started leaking? (2026-12-22, https://www.youtube.com/watch?v=evxcDEukQA8)
-- [ ] [DRAMA] [NATURE] What if a tornado came straight for your house?
+- [x] [DRAMA] [NATURE] What if a tornado came straight for your house? (2026-12-23, publishing by routine)
 - [ ] [TIME] What if you got a text from yourself, ten years from now?
 - [ ] [DRAMA] [CITY/FUTURE] What if your self-driving car refused to stop?
 - [ ] [DRAMA] [HOME] What if you heard someone else in your empty house?

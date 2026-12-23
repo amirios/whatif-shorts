@@ -1,0 +1,136 @@
+[
+ {
+  "id": "s0",
+  "parts": [
+   [
+    "n",
+    "What if a tornado came straight for your house?"
+   ]
+  ],
+  "dur": 2.482375,
+  "cues": [
+   0.07
+  ]
+ },
+ {
+  "id": "s1",
+  "parts": [
+   [
+    "n",
+    "Your phone screams. Tornado warning. The sky outside turns green."
+   ]
+  ],
+  "dur": 3.8257083333333335,
+  "cues": [
+   0.09,
+   1.366,
+   2.338
+  ]
+ },
+ {
+  "id": "s2",
+  "parts": [
+   [
+    "n",
+    "Then you see it. A black funnel, eating the fields. Coming down your road."
+   ]
+  ],
+  "dur": 4.373166666666667,
+  "cues": [
+   0.08,
+   1.111,
+   3.387
+  ]
+ },
+ {
+  "id": "s3",
+  "parts": [
+   [
+    "n",
+    "The power dies. Hail cracks the window. Your ears pop."
+   ]
+  ],
+  "dur": 3.2105,
+  "cues": [
+   0.08,
+   1.002,
+   2.393
+  ]
+ },
+ {
+  "id": "s4",
+  "parts": [
+   [
+    "n",
+    "Run for the storm cellar across the yard? Or hide in the bathtub, under a mattress?"
+   ]
+  ],
+  "dur": 3.9407083333333333,
+  "cues": [
+   0.08,
+   1.913
+  ]
+ },
+ {
+  "id": "s5",
+  "parts": [
+   [
+    "n",
+    "It sounds like a freight train. Five seconds. Cellar, or tub?"
+   ]
+  ],
+  "dur": 3.555083333333333,
+  "cues": [
+   0.08,
+   1.594,
+   2.415
+  ]
+ },
+ {
+  "id": "s6",
+  "parts": [
+   [
+    "n",
+    "You dive into the tub!"
+   ]
+  ],
+  "dur": 3.8078333333333334,
+  "cues": [
+   0.08
+  ]
+ },
+ {
+  "id": "s7",
+  "parts": [
+   [
+    "n",
+    "Silence. The roof is gone. Blue sky. You made it. Then you remember. Your cat."
+   ]
+  ],
+  "dur": 5.28025,
+  "cues": [
+   0.25,
+   1.134,
+   2.084,
+   2.832,
+   3.606,
+   4.633
+  ]
+ },
+ {
+  "id": "s8",
+  "parts": [
+   [
+    "n",
+    "A tiny meow. From inside the dryer. Cellar, or tub? What would you pick?"
+   ]
+  ],
+  "dur": 5.33525,
+  "cues": [
+   0.11,
+   1.367,
+   2.678,
+   4.248
+  ]
+ }
+]
