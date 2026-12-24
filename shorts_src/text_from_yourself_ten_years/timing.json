@@ -1,0 +1,146 @@
+[
+ {
+  "id": "s0",
+  "parts": [
+   [
+    "n",
+    "What if you got a text from yourself, ten years from now?"
+   ]
+  ],
+  "dur": 2.97225,
+  "timed": [
+   {
+    "who": "n",
+    "text": "What if you got a text from yourself, ten years from now?",
+    "start": 0.05,
+    "dur": 2.77225
+   }
+  ]
+ },
+ {
+  "id": "s1",
+  "parts": [
+   [
+    "n",
+    "Midnight. Your phone lights up. The sender is you. The date says twenty thirty-six."
+   ]
+  ],
+  "dur": 5.636291666666667,
+  "timed": [
+   {
+    "who": "n",
+    "text": "Midnight. Your phone lights up. The sender is you. The date says twenty thirty-six.",
+    "start": 0.1,
+    "dur": 5.386291666666667
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "parts": [
+   [
+    "n",
+    "First text: take the umbrella. You laugh. Then the sky opens."
+   ]
+  ],
+  "dur": 4.444916666666667,
+  "timed": [
+   {
+    "who": "n",
+    "text": "First text: take the umbrella. You laugh. Then the sky opens.",
+    "start": 0.1,
+    "dur": 4.194916666666667
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "parts": [
+   [
+    "n",
+    "Second text: the caf\u00e9 on the corner, table by the window. The cat there already knows your name."
+   ]
+  ],
+  "dur": 5.526875,
+  "timed": [
+   {
+    "who": "n",
+    "text": "Second text: the caf\u00e9 on the corner, table by the window. The cat there already knows your name.",
+    "start": 0.1,
+    "dur": 5.276875
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "parts": [
+   [
+    "n",
+    "Third text: run. Catch the last train. The doors close right behind you."
+   ]
+  ],
+  "dur": 4.432916666666666,
+  "timed": [
+   {
+    "who": "n",
+    "text": "Third text: run. Catch the last train. The doors close right behind you.",
+    "start": 0.1,
+    "dur": 4.182916666666666
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "parts": [
+   [
+    "n",
+    "Then nothing. Your battery drops to one percent. One last message loads."
+   ]
+  ],
+  "dur": 4.478583333333333,
+  "timed": [
+   {
+    "who": "n",
+    "text": "Then nothing. Your battery drops to one percent. One last message loads.",
+    "start": 0.1,
+    "dur": 4.228583333333333
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "parts": [
+   [
+    "n",
+    "It says: thanks. I just got a text from me, twenty years from now."
+   ]
+  ],
+  "dur": 3.9074583333333335,
+  "timed": [
+   {
+    "who": "n",
+    "text": "It says: thanks. I just got a text from me, twenty years from now.",
+    "start": 0.1,
+    "dur": 3.6574583333333335
+   }
+  ]
+ },
+ {
+  "id": "s7",
+  "parts": [
+   [
+    "n",
+    "So, would you follow the texts, or ignore them?"
+   ]
+  ],
+  "dur": 4.0,
+  "timed": [
+   {
+    "who": "n",
+    "text": "So, would you follow the texts, or ignore them?",
+    "start": 0.1,
+    "dur": 2.6456666666666666
+   }
+  ]
+ }
+]
